@@ -1,6 +1,6 @@
 'use client'
 
-import { PageContainer } from '@/components/PageContainer'
+import { Container } from '@cbrl/design'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface PaginationProps {
@@ -48,7 +48,11 @@ export default function Pagination({
   const btnDisabled = 'bg-card/50 border-border text-muted-foreground/50 border cursor-not-allowed'
 
   return (
-    <PageContainer className="flex flex-col-reverse items-center justify-between gap-4 pt-8 pb-10 sm:flex-row sm:items-center sm:pt-12 sm:pb-16">
+    <Container
+      size="lg"
+      gutter="md"
+      className="flex flex-col-reverse items-center justify-between gap-4 pt-8 pb-10 sm:flex-row sm:items-center sm:pt-12 sm:pb-16"
+    >
       <p className="text-muted-foreground text-[13px]">
         {total === 0
           ? 'Nenhum resultado'
@@ -99,6 +103,6 @@ export default function Pagination({
           </button>
         </nav>
       )}
-    </PageContainer>
+    </Container>
   )
 }

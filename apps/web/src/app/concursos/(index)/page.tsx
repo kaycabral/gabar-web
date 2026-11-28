@@ -1,4 +1,3 @@
-import { PageContainer } from '@/components/PageContainer'
 import { PageShell } from '@/components/PageShell'
 import type { ExamFilters } from '@/lib/exams-api'
 import {
@@ -10,7 +9,7 @@ import {
 } from '@/lib/exams-api'
 import type { ExamSort } from '@/lib/filters'
 import { DEFAULT_SORT } from '@/lib/filters'
-import { Skeleton } from '@cbrl/design'
+import { Container, Skeleton } from '@cbrl/design'
 import type { BrazilianRegion } from '@gabar/shared'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
@@ -87,7 +86,7 @@ export default function ExamsPage({ searchParams }: PageProps) {
     <Suspense
       fallback={
         <PageShell>
-          <PageContainer className="pt-4 pb-6 sm:pt-10 sm:pb-8 md:pt-12">
+          <Container size="lg" gutter="md" className="pt-4 pb-6 sm:pt-10 sm:pb-8 md:pt-12">
             <div className="flex flex-col gap-8">
               <Skeleton className="h-6 w-40" />
               <Skeleton className="h-16 w-full max-w-[700px]" />
@@ -100,7 +99,7 @@ export default function ExamsPage({ searchParams }: PageProps) {
                 ))}
               </ul>
             </div>
-          </PageContainer>
+          </Container>
         </PageShell>
       }
     >

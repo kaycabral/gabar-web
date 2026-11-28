@@ -134,8 +134,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0
       '@cbrl/design':
-        specifier: ^0.8.0
-        version: 0.8.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next-themes@0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
+        specifier: ^0.9.0
+        version: 0.9.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next-themes@0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       '@cbrl/log':
         specifier: ^0.1.0
         version: 0.1.0
@@ -354,8 +354,8 @@ packages:
     peerDependencies:
       '@commitlint/cli': '>=20'
 
-  '@cbrl/design@0.8.0':
-    resolution: {integrity: sha512-FLuguuUOLYmLBpQ5R1VDcubig5iF+baZqvZg2oS/ILmVftVtA87E+OUKh1Txwi7UjRBIJz374R/FpAAKIjjjuA==}
+  '@cbrl/design@0.9.0':
+    resolution: {integrity: sha512-KhC4qV54BGW09ZO3bwBCP12cOZAIsewfi9G6PC+Rqsmu+dZ+BBR1JD9pFmvBNd4y1aItk0F6eXb4SSfHSuqg+g==}
     peerDependencies:
       next-themes: ^0.4.0
       react: ^19.0.0
@@ -4642,7 +4642,7 @@ snapshots:
       '@commitlint/cli': 21.2.4(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       '@commitlint/config-conventional': 21.2.4
 
-  '@cbrl/design@0.8.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next-themes@0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
+  '@cbrl/design@0.9.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next-themes@0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
     dependencies:
       class-variance-authority: 0.7.1
       clsx: 2.1.1
