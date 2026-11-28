@@ -44,7 +44,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: 'Gabar',
       locale: 'pt_BR',
       type: 'website',
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: exam.name }],
     },
   }
 }
