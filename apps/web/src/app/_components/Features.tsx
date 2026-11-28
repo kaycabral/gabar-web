@@ -1,6 +1,7 @@
 import { PageSection } from '@/components/PageSection'
 import { SectionHeader } from '@/components/SectionHeader'
 import { FeatureRow } from '@/components/landing/FeatureRow'
+import type { Route } from 'next'
 
 type FeatureStatus = 'available' | 'soon'
 
@@ -10,7 +11,7 @@ interface Feature {
   description: string
   tags: string[]
   status: FeatureStatus
-  href?: string
+  href?: Route
 }
 
 const features: Feature[] = [

@@ -1,9 +1,10 @@
 import { cn } from '@/lib/utils'
+import type { Route } from 'next'
 import Link from 'next/link'
 
 export interface BreadcrumbItem {
   label: string
-  href?: string
+  href?: Route
 }
 
 interface BreadcrumbsProps {

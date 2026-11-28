@@ -1,6 +1,7 @@
 'use client'
 
 import { Eyebrow } from '@/components/Eyebrow'
+import { toRoute } from '@/lib/route'
 import { cn } from '@/lib/utils'
 import { Tabs, TabsContent } from '@cbrl/design'
 import type { Exam } from '@gabar/shared'
@@ -121,7 +122,7 @@ export default function CategorySection({
           </TabsPrimitive.List>
 
           <Link
-            href={seeAllHref}
+            href={toRoute(seeAllHref)}
             className="text-foreground hover:text-foreground/70 hidden shrink-0 items-center gap-1.5 self-stretch py-3.5 text-sm font-medium transition-colors sm:inline-flex"
           >
             {seeAllPrefix} {activeTab.seeAllLabel}
@@ -152,7 +153,7 @@ export default function CategorySection({
                   </ul>
                   <div className="mt-8 flex items-center justify-between gap-4 sm:hidden">
                     <Link
-                      href={tabHref}
+                      href={toRoute(tabHref)}
                       className="text-foreground inline-flex items-center gap-1.5 text-sm font-medium"
                     >
                       {seeAllPrefix} {tab.seeAllLabel}

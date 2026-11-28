@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import type { Route } from 'next'
 import Link from 'next/link'
 
 interface FeatureRowProps {
@@ -7,7 +8,7 @@ interface FeatureRowProps {
   description: string
   tags: string[]
   status?: 'available' | 'soon'
-  href?: string
+  href?: Route
   actionLabel?: string
   className?: string
 }

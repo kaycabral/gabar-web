@@ -1,3 +1,4 @@
+import type { Route } from 'next'
 import Link from 'next/link'
 
 type FooterLinkBase = {
@@ -5,8 +6,14 @@ type FooterLinkBase = {
 }
 
 type FooterLinkNav = FooterLinkBase & {
+  href: Route
+  external?: false
+  onClick?: never
+}
+
+type FooterLinkExternal = FooterLinkBase & {
   href: string
-  external?: boolean
+  external: true
   onClick?: never
 }
 
@@ -16,7 +23,7 @@ type FooterLinkAction = FooterLinkBase & {
   external?: never
 }
 
-export type FooterLink = FooterLinkNav | FooterLinkAction
+export type FooterLink = FooterLinkNav | FooterLinkExternal | FooterLinkAction
 
 interface FooterLinkColumnProps {
   title: string

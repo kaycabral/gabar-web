@@ -1,4 +1,5 @@
 import { STATUS_LABELS } from '@/lib/constants'
+import { toRoute } from '@/lib/route'
 import { cn } from '@/lib/utils'
 import type { Exam, ExamStatus } from '@gabar/shared'
 import { ArrowUpRight } from 'lucide-react'
@@ -123,7 +124,7 @@ export default function Card({ exam, from, linked = true }: CardProps) {
   if (linked) {
     return (
       <Link
-        href={href}
+        href={toRoute(href)}
         aria-label={`${exam.name} – ver detalhes`}
         className="focus-visible:ring-ring block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
       >
