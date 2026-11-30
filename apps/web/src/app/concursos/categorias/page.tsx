@@ -1,4 +1,3 @@
-import { PageContainer } from '@/components/PageContainer'
 import { PageShell } from '@/components/PageShell'
 import {
   getCategoriesStats,
@@ -8,7 +7,7 @@ import {
   getExamsByBoard,
   getExamsByRegion,
 } from '@/lib/exams-api'
-import { Skeleton } from '@cbrl/design'
+import { Container, Skeleton } from '@cbrl/design'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import CategoriesShell from './_components/CategoriesShell'
@@ -46,7 +45,7 @@ async function CategoriesContent() {
 function CategoriesSkeleton() {
   return (
     <PageShell>
-      <PageContainer className="pt-4 pb-6 sm:pt-10 sm:pb-8 md:pt-12">
+      <Container size="lg" gutter="md" className="pt-4 pb-6 sm:pt-10 sm:pb-8 md:pt-12">
         <div className="flex flex-col gap-12 sm:gap-14">
           <Skeleton className="h-4 w-40" />
           <div className="flex flex-col gap-5">
@@ -56,8 +55,12 @@ function CategoriesSkeleton() {
           </div>
           <Skeleton className="h-44 w-full rounded-2xl" />
         </div>
-      </PageContainer>
-      <PageContainer className="flex flex-col gap-20 py-12 sm:gap-24 sm:py-16 lg:gap-28 lg:py-20">
+      </Container>
+      <Container
+        size="lg"
+        gutter="md"
+        className="flex flex-col gap-20 py-12 sm:gap-24 sm:py-16 lg:gap-28 lg:py-20"
+      >
         {[0, 1].map((i) => (
           <div key={i} className="flex flex-col gap-8">
             <Skeleton className="h-12 w-72" />
@@ -71,7 +74,7 @@ function CategoriesSkeleton() {
             </ul>
           </div>
         ))}
-      </PageContainer>
+      </Container>
     </PageShell>
   )
 }

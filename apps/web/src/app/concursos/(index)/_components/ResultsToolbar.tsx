@@ -1,11 +1,17 @@
 'use client'
 
-import { PageContainer } from '@/components/PageContainer'
 import { REGION_LABELS, STATUS_LABELS } from '@/lib/constants'
 import type { ExamSort, FilterState } from '@/lib/filters'
 import { SORT_LABELS } from '@/lib/filters'
 import { formatSalary } from '@/lib/salary'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@cbrl/design'
+import {
+  Container,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@cbrl/design'
 import { X } from 'lucide-react'
 
 interface ResultsToolbarProps {
@@ -106,7 +112,7 @@ export default function ResultsToolbar({
   )
 
   return (
-    <PageContainer className="border-border border-b pt-2 pb-4 sm:pb-5">
+    <Container size="lg" gutter="md" className="border-border border-b pt-2 pb-4 sm:pb-5">
       <div className="flex items-center justify-between gap-3 md:gap-6">
         <div className="flex items-baseline gap-2">
           <span className="text-foreground font-display text-xl leading-none font-bold tracking-tight tabular-nums">
@@ -130,6 +136,6 @@ export default function ResultsToolbar({
           {chipsRow}
         </div>
       )}
-    </PageContainer>
+    </Container>
   )
 }

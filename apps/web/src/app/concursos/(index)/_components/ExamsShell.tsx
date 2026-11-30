@@ -1,7 +1,7 @@
 'use client'
 
-import { PageContainer } from '@/components/PageContainer'
 import { PageShell } from '@/components/PageShell'
+import { Container } from '@cbrl/design'
 import type { Exam } from '@gabar/shared'
 import { useSearchParams } from 'next/navigation'
 import { useFilters } from '../_hooks/useFilters'
@@ -70,14 +70,14 @@ export default function ExamsShell({
         onSortChange={(sort) => setFilters((prev) => ({ ...prev, sort }))}
       />
 
-      <PageContainer className="flex-1 pt-5 pb-4 sm:pt-10">
+      <Container size="lg" gutter="md" className="flex-1 pt-5 pb-4 sm:pt-10">
         <List
           exams={filteredExams}
           listingSearch={listingSearch}
           showReset={hasActiveFilters}
           onReset={handleReset}
         />
-      </PageContainer>
+      </Container>
 
       <Pagination
         page={page}
