@@ -15,6 +15,7 @@ O build pré-renderiza páginas lendo a Data API do Supabase. Build e runtime us
 
 E uma variável **Sensitive**, só de runtime (o build não precisa dela):
 
+- `TURNSTILE_SECRET` precisa existir em Production: sem ela `POST /api/waitlist` responde 503 e não grava (fail closed); só dev local e E2E pulam o Turnstile.
 - `SUPABASE_SECRET_KEY`: a secret key do projeto. Usada só por `POST /api/waitlist` (`src/lib/service-db.ts`, importável apenas de `src/app/api/**`), depois de verificar o token do Turnstile, para chamar `web.subscribe_waitlist`, que o `anon` não alcança. A resposta é sempre sucesso, sem revelar se o e-mail já estava na lista.
 
 Não há credencial de banco nem secret de build nos environments do GitHub.

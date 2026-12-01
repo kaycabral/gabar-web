@@ -19,6 +19,13 @@ function reply(state: WaitlistState, status: number): NextResponse<WaitlistState
 }
 
 export async function POST(request: Request): Promise<NextResponse<WaitlistState>> {
+  // Fail closed: without the Turnstile secret the check would be skipped, which
+  // is only acceptable in local dev and E2E, never on the production deploy.
+  if (!process.env.TURNSTILE_SECRET && process.env.VERCEL_ENV === 'production') {
+    logger.error('waitlist: TURNSTILE_SECRET is missing in production')
+    return reply({ status: 'error', message: 'Algo deu errado. Tente novamente.' }, 503)
+  }
+
   const form = await request.formData().catch(() => null)
   const token = form?.get('cf-turnstile-response')
   // The widget sends 'skipped' when it does not render (local dev without a

@@ -1,5 +1,5 @@
 import type { VerifyResult } from '@/lib/turnstile'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const verifyTurnstile = vi.fn<(token: string | null, ip?: string) => Promise<VerifyResult>>()
 const joinWaitlist = vi.fn<(db: unknown, email: string) => Promise<void>>()
@@ -26,6 +26,31 @@ beforeEach(() => {
   vi.clearAllMocks()
   verifyTurnstile.mockResolvedValue({ ok: true })
   joinWaitlist.mockResolvedValue(undefined)
+})
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
+
+describe('POST /api/waitlist without TURNSTILE_SECRET', () => {
+  const ok = { email: 'a@b.com', 'cf-turnstile-response': 'ok' }
+
+  it('fails closed on the production deploy: 503, no check, no RPC', async () => {
+    vi.stubEnv('TURNSTILE_SECRET', '')
+    vi.stubEnv('VERCEL_ENV', 'production')
+    const response = await POST(post(ok))
+    expect(response.status).toBe(503)
+    expect(verifyTurnstile).not.toHaveBeenCalled()
+    expect(joinWaitlist).not.toHaveBeenCalled()
+  })
+
+  it('lets local dev and E2E through (the check skips itself)', async () => {
+    vi.stubEnv('TURNSTILE_SECRET', '')
+    vi.stubEnv('VERCEL_ENV', '')
+    const response = await POST(post(ok))
+    expect(response.status).toBe(200)
+    expect(joinWaitlist).toHaveBeenCalledOnce()
+  })
 })
 
 describe('POST /api/waitlist', () => {
