@@ -1,6 +1,6 @@
 # Every quality gate, as one reusable pipeline. Callers own the trigger and the
-# concurrency policy: pull-request.yml (every PR) and nightly.yml (drift on an
-# unchanged main). Shared steps come from kaycabral/toolkit, pinned to a SHA.
+# concurrency policy: pull-request.yml (every PR), main.yml (fallback when a push
+# to main was not proven by a PR) and nightly.yml (drift on an unchanged main). Shared steps come from kaycabral/toolkit, pinned to a SHA.
 name: Checks
 
 on:
