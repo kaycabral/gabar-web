@@ -25,8 +25,8 @@ export default function PrivacidadePage() {
 
         <h2>Quais dados coletamos</h2>
         <p>
-          Hoje o Gabar não coleta dados pessoais: não há cadastro, formulário nem conta. Você navega
-          pelos concursos sem informar nada sobre você.
+          Hoje o Gabar não pede nem armazena dados pessoais: não há cadastro, formulário nem conta.
+          Você navega pelos concursos sem informar nada sobre você.
         </p>
         <p>
           A lista de espera do pré-lançamento foi encerrada com a abertura do Gabar, e todos os
@@ -92,7 +92,7 @@ export default function PrivacidadePage() {
         <ul>
           <li>
             <strong>{LAST_UPDATED}</strong>: fim da lista de espera e eliminação dos e-mails; o
-            Gabar não coleta dados pessoais.
+            Gabar não pede nem armazena dados pessoais.
           </li>
           <li>
             <strong>2026-11-23</strong>: medição anônima de audiência, sem cookies.
