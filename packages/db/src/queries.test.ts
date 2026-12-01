@@ -11,7 +11,6 @@ import {
   countActiveByRegion,
   findDocumentPage,
   getExamTotals,
-  joinWaitlist,
   listPublishedExams,
   listPublishedSlugs,
   listSitemapEntries,
@@ -273,24 +272,6 @@ describe('stats', () => {
       totalVacancies: 120,
       lastSyncAt: '2026-11-10T12:00:00.000Z',
     })
-  })
-})
-
-describe('joinWaitlist', () => {
-  it('calls web.subscribe_waitlist', async () => {
-    const { db, requests } = fakeDb(() => ({ status: 204, body: null }))
-    await joinWaitlist(db, 'a@b.com')
-    expect(requests[0]?.method).toBe('POST')
-    expect(requests[0]?.url.pathname).toBe('/rest/v1/rpc/subscribe_waitlist')
-    expect(requests[0]?.body).toBe('{"email":"a@b.com"}')
-  })
-
-  it('throws when the database refuses', async () => {
-    const { db } = fakeDb(() => ({
-      status: 429,
-      body: { code: 'PT429', message: 'too many sign-ups, try again later' },
-    }))
-    await expect(joinWaitlist(db, 'a@b.com')).rejects.toThrow('(PT429)')
   })
 })
 

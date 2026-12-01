@@ -107,12 +107,7 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "join_waitlist":
-{ Args: { "email": string }; Returns: boolean
-                           },
-"subscribe_waitlist":
-{ Args: { "email": string }; Returns: undefined
-                           }
+            [_ in never]: never
           }
           Enums: {
             "brazilian_region": "North"|"Northeast"|"Central-West"|"Southeast"|"South","document_format": "file"|"link","document_type": "notice"|"result"|"answer-key"|"appeal"|"enrollment"|"other","exam_status": "open"|"upcoming"|"closed"|"ongoing"

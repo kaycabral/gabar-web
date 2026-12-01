@@ -23,4 +23,3 @@ export {
   listActiveByRegion,
   type ExamTotals,
 } from './queries/stats'
-export { joinWaitlist } from './queries/waitlist'

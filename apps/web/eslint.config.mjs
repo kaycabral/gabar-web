@@ -11,23 +11,4 @@ export default [
       'no-console': 'error',
     },
   },
-  // The service-role client bypasses RLS: only route handlers under
-  // src/app/api/** may use it (src/lib/service-db.ts).
-  {
-    files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/app/api/**', 'src/lib/service-db.ts'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['@/lib/service-db', '**/service-db'],
-              message: 'The service-role client is only for route handlers under src/app/api/**.',
-            },
-          ],
-        },
-      ],
-    },
-  },
 ]

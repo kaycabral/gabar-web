@@ -3,10 +3,6 @@ import type React from 'react'
 import { describe, it, vi } from 'vitest'
 import { LandingPage } from './LandingPage'
 
-vi.mock('@/lib/waitlist', () => ({
-  submitWaitlist: vi.fn(),
-}))
-
 vi.mock('next/navigation', () => ({
   usePathname: vi.fn(() => '/'),
 }))

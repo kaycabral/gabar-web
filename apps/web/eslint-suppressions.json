@@ -15,19 +15,6 @@
       "count": 1
     }
   },
-  "src/app/_components/WaitlistModal.test.tsx": {
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 5
-    }
-  },
-  "src/app/_components/WaitlistModal.tsx": {
-    "jsx-a11y/no-autofocus": {
-      "count": 1
-    }
-  },
   "src/app/concursos/(index)/_components/FilterDrawer.tsx": {
     "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 3
@@ -162,16 +149,6 @@
   },
   "src/components/landing/FeatureRow.tsx": {
     "jsx-a11y/role-supports-aria-props": {
-      "count": 1
-    }
-  },
-  "src/lib/turnstile.test.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
-      "count": 1
-    }
-  },
-  "src/lib/turnstile.ts": {
-    "@typescript-eslint/no-unsafe-type-assertion": {
       "count": 1
     }
   }

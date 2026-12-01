@@ -1,10 +1,7 @@
 import { PageSection } from '@/components/PageSection'
 import { PillButton } from '@/components/PillButton'
 import { SectionHeader } from '@/components/SectionHeader'
-
-interface MatchHighlightProps {
-  onOpenWaitlist: () => void
-}
+import Link from 'next/link'
 
 const matches = [
   { name: 'TRT 10ª Região', role: 'Técnico · CESPE', score: 94, tone: 'high' as const },
@@ -20,7 +17,7 @@ const barColor = {
   low: 'bg-[#A87B30]',
 } as const
 
-export function MatchHighlight({ onOpenWaitlist }: MatchHighlightProps) {
+export function MatchHighlight() {
   return (
     <PageSection id="match" tone="accent" size="tall" className="overflow-clip">
       <SectionHeader label="Exclusivo" meta="Só no Gabar" tone="accent" />
@@ -34,8 +31,8 @@ export function MatchHighlight({ onOpenWaitlist }: MatchHighlightProps) {
             A IA lê seu perfil e devolve uma lista ordenada com os concursos onde você tem maior
             chance real de aprovação. Sem achismo.
           </p>
-          <PillButton type="button" onClick={onOpenWaitlist} className="w-fit">
-            Descobrir meu match
+          <PillButton asChild className="w-fit">
+            <Link href="/concursos">Explorar concursos</Link>
           </PillButton>
         </div>
 

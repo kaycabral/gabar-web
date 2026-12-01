@@ -21,7 +21,7 @@ pnpm --filter @gabar/web db:seed    # dados de exemplo na stack local
 pnpm --filter @gabar/web dev        # http://localhost:3004
 ```
 
-Os dados vêm da stack local do Supabase do pipeline (`supabase start` no repositório privado do pipeline, que tem o schema `web`). `supabase status -o env` lá dá os valores de `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `SUPABASE_SECRET_KEY` (a local; no app ela só serve à lista de espera, e também é usada pelo seed e pelos testes de integração).
+Os dados vêm da stack local do Supabase do pipeline (`supabase start` no repositório privado do pipeline, que tem o schema `web`). `supabase status -o env` lá dá os valores de `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e, só para o seed e os testes de integração, `SUPABASE_SECRET_KEY` (a local; o app nunca usa secret key).
 
 ## Gates
 

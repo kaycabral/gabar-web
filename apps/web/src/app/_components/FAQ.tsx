@@ -19,12 +19,8 @@ const faq = [
     a: 'Sim. O Match analisa seu histórico, disponibilidade, região e perfil de cargo para identificar os concursos com maior probabilidade de aprovação pra você especificamente.',
   },
   {
-    q: 'E se eu não gostar?',
-    a: 'Você pode sair da lista a qualquer momento. No lançamento, teremos um período gratuito para você conhecer antes de qualquer compromisso.',
-  },
-  {
-    q: 'Quando o Gabar vai lançar?',
-    a: 'Estamos em desenvolvimento. Quem entrar na lista de espera será avisado primeiro e terá acesso ao beta com condições especiais.',
+    q: 'O Gabar já está disponível?',
+    a: 'Sim. O Gabar está aberto: explore os concursos publicados, filtre por região, banca e salário e leia os editais.',
   },
   {
     q: 'Para quais concursos funciona?',
