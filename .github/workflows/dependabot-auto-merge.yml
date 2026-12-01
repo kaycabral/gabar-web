@@ -1,5 +1,5 @@
 # Merges the Dependabot groups CI can prove (minor-and-patch, actions) once the
-# PR gate is green. Vercel deploys main by itself, so no main workflow is started.
+# PR gate is green, then starts main.yml (the only path to production).
 name: Dependabot auto-merge
 
 on:
@@ -14,7 +14,7 @@ jobs:
     name: Merge
     uses: kaycabral/toolkit/.github/workflows/dependabot-auto-merge.yml@bbf51e77698631fd010739c2f40a0061d24e6819 # main
     with:
-      main-workflow: ''
+      main-workflow: main.yml
     permissions:
       contents: write
       pull-requests: write
