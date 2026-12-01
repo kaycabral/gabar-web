@@ -4,13 +4,13 @@ import { readDocumentText } from './document-text'
 
 vi.mock('server-only', () => ({}))
 
-const ENV = ['GABAR_SUPABASE_URL', 'GABAR_SUPABASE_PUBLISHABLE_KEY'] as const
+const ENV = ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY'] as const
 const original = Object.fromEntries(ENV.map((name) => [name, process.env[name]]))
 
 beforeEach(() => {
   vi.restoreAllMocks()
-  process.env.GABAR_SUPABASE_URL = 'https://project.example.co/'
-  process.env.GABAR_SUPABASE_PUBLISHABLE_KEY = 'publishable-key'
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://project.example.co/'
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'publishable-key'
 })
 
 afterEach(() => {
@@ -55,10 +55,10 @@ describe('readDocumentText', () => {
   })
 
   it('throws when the Storage configuration is missing', async () => {
-    delete process.env.GABAR_SUPABASE_PUBLISHABLE_KEY
+    delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
     await expect(
       readDocumentText({ markdown: null, storagePath: 'documents/42.txt.gz' }),
-    ).rejects.toThrow('GABAR_SUPABASE_PUBLISHABLE_KEY')
+    ).rejects.toThrow('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY')
   })
 })

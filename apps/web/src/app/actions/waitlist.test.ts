@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { joinWaitlist } from './waitlist'
 
-const insert = vi.fn<(email: string) => Promise<'joined' | 'already-joined'>>()
+const insert = vi.fn<(email: string) => Promise<void>>()
 
 vi.mock('@/lib/db', () => ({
   joinWaitlist: (email: string) => insert(email),
@@ -47,35 +47,35 @@ describe('joinWaitlist — validação de email', () => {
   })
 })
 
-describe('joinWaitlist — escrita no Postgres', () => {
+describe('joinWaitlist — escrita pela Data API', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
   it('retorna success para email válido inserido', async () => {
-    insert.mockResolvedValue('joined')
+    insert.mockResolvedValue(undefined)
     const result = await joinWaitlist(idle, makeFormData('valido@email.com'))
     expect(result).toEqual({ status: 'success' })
     expect(insert).toHaveBeenCalledWith('valido@email.com')
   })
 
   it('aceita email com espaços (trim)', async () => {
-    insert.mockResolvedValue('joined')
+    insert.mockResolvedValue(undefined)
     const result = await joinWaitlist(idle, makeFormData('  valido@email.com  '))
     expect(result).toEqual({ status: 'success' })
     expect(insert).toHaveBeenCalledWith('valido@email.com')
   })
 
   it('normaliza email para lowercase antes de inserir', async () => {
-    insert.mockResolvedValue('joined')
+    insert.mockResolvedValue(undefined)
     await joinWaitlist(idle, makeFormData('Usuario@Email.COM'))
     expect(insert).toHaveBeenCalledWith('usuario@email.com')
   })
 
-  it('retorna erro de duplicado quando o email já está na lista', async () => {
-    insert.mockResolvedValue('already-joined')
+  it('não revela se o email já estava na lista', async () => {
+    insert.mockResolvedValue(undefined)
     const result = await joinWaitlist(idle, makeFormData('ja@cadastrado.com'))
-    expect(result).toEqual({ status: 'error', message: 'Este e-mail já está na lista.' })
+    expect(result).toEqual({ status: 'success' })
   })
 
   it('retorna erro genérico quando o banco falha', async () => {

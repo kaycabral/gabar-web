@@ -1,15 +1,16 @@
-# packages/db — Postgres do Gabar (@gabar/db)
+# packages/db — dados do Gabar (@gabar/db)
 
 ## Escopo
 
-Leitura do Postgres (Supabase) pelo front: contrato `web`, pool e queries usadas pelas páginas (`@gabar/db/pg`).
+Queries usadas pelas páginas, pela Data API do Supabase (supabase-js) no schema `web`. Cada query recebe o `GabarClient`; quem cria o cliente é o app (`apps/web/src/lib/db.ts`).
 
 ## Regras
 
-- O front **só lê** concursos publicados; quem escreve é o pipeline, fora deste repositório.
-- Schema e migrations têm dono no pipeline. Aqui só existe o contrato gerado `contract/web/` (`schema.ts` tipa as queries, `web.schema.sql` monta o banco de testes), atualizado por PR automático — **não editar à mão**.
-- Queries só tocam o schema `web` (tabelas via `src/pg/web.ts`; waitlist via `web.join_waitlist`): em produção a role do site não enxerga mais nada.
-- Testes de query rodam contra Postgres real: `pnpm --filter @gabar/db test:integration:pg` com `GABAR_DATABASE_URL` apontando pro banco local (`pnpm --filter @gabar/web db:start`).
+- O front **só lê** concursos publicados; quem escreve é o pipeline, fora deste repositório. A única escrita é `web.subscribe_waitlist`.
+- Schema e migrations têm dono no pipeline. `src/database.types.ts` é gerado lá (`supabase gen types --schema web`) e chega por PR automático — **não editar à mão**.
+- Só a publishable key (papel `anon`): nada de secret key, senha de banco ou `pg` no site. O `anon` lê só as colunas concedidas no `web`; agregados que a Data API não faz (`GROUP BY`, `DISTINCT`) viram views no pipeline.
+- A Data API devolve no máximo 1000 linhas por request: listas completas usam `selectAll`.
+- Unitários (`*.test.ts`) usam um fake da Data API (`fetch` falso no cliente real). Integração (`*.db.test.ts`, `pnpm --filter @gabar/db test:integration`) roda contra a stack local do pipeline — ver README da raiz.
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->

@@ -16,5 +16,5 @@ Cada workspace (`apps/web`, `packages/*`) tem `CLAUDE.md` próprio — abra ante
 
 ## Não-óbvio
 
-- **Só leitura de dados**: o front lê concursos publicados do Postgres; escrita, schema e migrations têm dono no pipeline privado. O site só enxerga o schema `web` (views + `web.join_waitlist`), cujo contrato gerado vive em `packages/db/contract/web/` e chega por PR automático do pipeline.
+- **Só leitura de dados**: o front lê concursos publicados pela Data API do Supabase (supabase-js, publishable key, papel `anon`); escrita, schema e migrations têm dono no pipeline privado. O site só enxerga o schema `web` (views + `web.subscribe_waitlist`), cujos tipos gerados (`packages/db/src/database.types.ts`) chegam por PR automático do pipeline. Sem credencial de banco nem secret key no site.
 - **Deploy**: Vercel (Root Directory `apps/web`). Build no GitHub Actions (`main.yml` → `deploy-production`, `vercel build` no runner + `vercel deploy --prebuilt`); a integração Git da Vercel está desligada (`vercel.json`). Preview só em PR com a label `preview`. Env nova de build/runtime precisa entrar em `apps/web/turbo.json`. Runbook em [`docs/deploy.md`](docs/deploy.md).

@@ -30,10 +30,9 @@ export async function joinWaitlist(
   try {
     // LGPD: the row records `consented_at` (affirmative submit with a visible
     // link to /privacidade); `unsubscribed_at` is reserved for opt-out.
-    const result = await insertWaitlistEmail(email.toLowerCase().trim())
-    if (result === 'already-joined') {
-      return { status: 'error', message: 'Este e-mail já está na lista.' }
-    }
+    // The database never says whether the email was already on the list, so
+    // the form cannot be used to find out who signed up.
+    await insertWaitlistEmail(email.toLowerCase().trim())
     return { status: 'success' }
   } catch {
     return { status: 'error', message: 'Algo deu errado. Tente novamente.' }

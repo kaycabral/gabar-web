@@ -1,5 +1,6 @@
-// Postgres (Supabase) entrypoint for the web app — `@gabar/db/pg`.
-export { closeGabarDb, getGabarDb, pingGabarDb, resetWebContract, type GabarDb } from './client'
+// Data access of the site — `@gabar/db`. Every query takes the Data API client
+// (`GabarClient`); the app owns its creation (apps/web/src/lib/db.ts).
+export { toError, type Database, type GabarClient, type WebView } from './client'
 export {
   findDocumentPage,
   findExamBySlug,
@@ -22,5 +23,4 @@ export {
   listActiveByRegion,
   type ExamTotals,
 } from './queries/stats'
-export { joinWaitlist, type JoinWaitlistResult } from './queries/waitlist'
-export { seedExam, truncateGabarTables, type SeedExamInput } from './seed'
+export { joinWaitlist } from './queries/waitlist'

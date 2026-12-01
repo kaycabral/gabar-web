@@ -37,32 +37,24 @@ jobs:
       - uses: kaycabral/toolkit/.github/actions/setup@bbf51e77698631fd010739c2f40a0061d24e6819 # main
       - run: pnpm test
 
-  # Read queries against a real, ephemeral Postgres carrying the generated `web`
-  # contract (the suite loads packages/db/contract/web/web.schema.sql), then the
-  # production build.
-  integration:
-    name: Integration (Postgres) · build
+  # The production build against an empty Data API (packages/db/scripts/
+  # empty-data-api.ts): the real `web` schema is in gabar-core, private, so the
+  # queries are proven there (pgTAP) and by `pnpm --filter @gabar/db
+  # test:integration` against its local stack.
+  build:
+    name: Build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: gabar
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U postgres -d gabar"
-          --health-interval 2s --health-timeout 3s --health-retries 30
     env:
-      GABAR_DATABASE_URL: postgres://postgres:postgres@localhost:5432/gabar
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54399
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: kaycabral/toolkit/.github/actions/setup@bbf51e77698631fd010739c2f40a0061d24e6819 # main
-      - run: pnpm --filter @gabar/db run test:integration:pg
+      - name: Empty Data API
+        run: node packages/db/scripts/empty-data-api.ts &
       - run: pnpm build

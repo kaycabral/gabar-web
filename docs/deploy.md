@@ -6,8 +6,11 @@ O app (`apps/web`) roda na Vercel, mas **builda no GitHub Actions**: a integraç
 - **Preview**: só em PR com a label `preview` (`preview.yml`); cada push depois disso redeploya, tirar a label para. Dependabot e forks nunca.
 - **Deploy manual**: Actions → Main → _Run workflow_.
 
-## Credencial de build
+## Variáveis
 
-O build pré-renderiza páginas lendo o banco, e a Vercel não entrega variáveis _Sensitive_ fora dela. Por isso o build no runner lê `GABAR_DATABASE_URL` de um secret dos environments `production` e `preview` do GitHub, injetado só no passo de build (`build-secrets`). O runtime continua com a variável da Vercel.
+O build pré-renderiza páginas lendo a Data API do Supabase. Build e runtime usam as mesmas duas variáveis da Vercel (Production e Preview), que **não são segredo** e o `vercel build` no runner já recebe:
 
-O secret guarda uma **credencial própria de build, só leitura**, nunca a de runtime: um vazamento no CI não dá escrita, e a rotação não mexe no app no ar. Ela é provisionada pelo dono do banco. Sem o secret, o deploy falha dizendo qual falta.
+- `NEXT_PUBLIC_SUPABASE_URL`: URL do projeto Supabase do Gabar;
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: a publishable key (papel `anon`). O `anon` só lê as colunas que o schema `web` concede e só escreve pela `web.subscribe_waitlist`.
+
+Não há credencial de banco nem secret key no site, nem secret de build nos environments do GitHub.

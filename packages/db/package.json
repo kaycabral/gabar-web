@@ -5,25 +5,23 @@
   "license": "UNLICENSED",
   "type": "module",
   "exports": {
-    "./pg": "./src/pg/index.ts"
+    ".": "./src/index.ts"
   },
   "scripts": {
+    "lint": "eslint .",
     "typecheck": "tsc",
     "test": "vitest run --passWithNoTests",
-    "test:integration:pg": "vitest run --config vitest.pg.config.ts",
-    "db:seed:dev": "tsx scripts/seed-dev.ts"
+    "test:integration": "vitest run --config vitest.db.config.ts",
+    "db:seed:dev": "node scripts/seed-dev.ts"
   },
   "dependencies": {
-    "@cbrl/env": "^0.1.1",
-    "@cbrl/pg": "^0.3.0",
     "@gabar/shared": "workspace:*",
-    "drizzle-orm": "catalog:",
-    "pg": "catalog:"
+    "@supabase/supabase-js": "^2.119.2"
   },
   "devDependencies": {
+    "@cbrl/env": "^0.1.1",
     "@cbrl/tsconfig": "^0.1.1",
-    "@types/pg": "catalog:",
-    "tsx": "catalog:",
+    "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

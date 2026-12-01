@@ -1,7 +1,7 @@
 // Shared constants + types for the exams data-access layer, split out so
 // exams-api.ts and exam-stats.ts stay under the module-size gate.
 
-import type { DocumentPage, ExamListFilters } from '@gabar/db/pg'
+import type { DocumentPage, ExamListFilters } from '@gabar/db'
 
 export const PAGE_SIZE = 12
 

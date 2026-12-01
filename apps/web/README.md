@@ -7,7 +7,7 @@ Aplicação Next.js que serve a interface pública do Gabar — listagem, busca,
 - **Next.js 16** (App Router, cache components, partial prerendering)
 - **React 19** + TypeScript
 - **Tailwind CSS 4** + `@cbrl/design` (Radix via `radix-ui`)
-- **Postgres** (Supabase) via `@gabar/db/pg` — só leitura de concursos publicados
+- **Supabase Data API** via `@gabar/db` (supabase-js, schema `web`) — só leitura de concursos publicados
 - **Vitest** (unitários) + **Playwright** (E2E)
 
 ## Estrutura
@@ -23,7 +23,7 @@ src/
 │   └── actions/waitlist.ts   # Server action — lista de espera
 ├── components/
 └── lib/
-    ├── db.ts                 # Conexão com o Postgres (server-only)
+    ├── db.ts                 # Cliente da Data API (server-only, anon)
     ├── exams-api.ts          # Consultas de concursos
     ├── filters.ts, exam-stats.ts, date.ts, salary.ts, turnstile.ts
 ```
@@ -42,7 +42,7 @@ src/
 
 ## Configuração
 
-`GABAR_DATABASE_URL` aponta pro Postgres (pooler de transação do Supabase em produção). Pra dev local: `pnpm --filter @gabar/web db:start` sobe um Postgres em Docker na porta 55432 e `pnpm --filter @gabar/web db:seed` popula dados de exemplo.
+`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` apontam pro projeto Supabase do Gabar (só a publishable key: o `anon` lê só o que o schema `web` concede). Em dev, a stack local do pipeline (ver README da raiz); `pnpm --filter @gabar/web db:seed` popula dados de exemplo nela.
 
 ## Comandos
 

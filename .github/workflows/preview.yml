@@ -28,10 +28,6 @@ jobs:
     with:
       environment: preview
       project-id: ${{ vars.VERCEL_PROJECT_ID }}
-      # The build prerenders from the database, and Vercel never pulls Sensitive
-      # variables: this environment secret holds the build-only read-only role
-      # (docs/deploy.md), never the runtime credential.
-      build-secrets: GABAR_DATABASE_URL
     # Required for the called job to read its environment's VERCEL_TOKEN.
     secrets: inherit # zizmor: ignore[secrets-inherit]
     permissions:
