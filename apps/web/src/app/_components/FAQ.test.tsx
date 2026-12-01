@@ -11,12 +11,11 @@ describe('FAQ', () => {
     ).toBeInTheDocument()
   })
 
-  it('renderiza as 7 perguntas', () => {
+  it('renderiza as 6 perguntas', () => {
     render(<FAQ />)
     expect(screen.getByText('O Gabar substitui o cursinho?')).toBeInTheDocument()
     expect(screen.getByText('A IA de match realmente funciona?')).toBeInTheDocument()
-    expect(screen.getByText('E se eu não gostar?')).toBeInTheDocument()
-    expect(screen.getByText('Quando o Gabar vai lançar?')).toBeInTheDocument()
+    expect(screen.getByText('O Gabar já está disponível?')).toBeInTheDocument()
     expect(screen.getByText('Para quais concursos funciona?')).toBeInTheDocument()
     expect(screen.getByText('Preciso ter experiência com tecnologia?')).toBeInTheDocument()
     expect(screen.getByText('Como o Gabar sabe o que eu já sei?')).toBeInTheDocument()

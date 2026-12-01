@@ -1,23 +1,23 @@
 import { requireEnv } from '@cbrl/env'
-import {
-  closeGabarDb,
-  getGabarDb,
-  resetWebContract,
-  seedExam,
-  truncateGabarTables,
-} from '@gabar/db/pg'
 import type { BrazilianRegion, ExamStatus } from '@gabar/shared'
+import { createClient } from '@supabase/supabase-js'
 
 /**
- * Local/E2E fixture data: rebuilds the `web` contract, wipes and repopulates a LOCAL database with
- * a handful of exams spread across regions, boards and statuses. Refuses any
- * non-local host so it can never truncate Supabase.
+ * Local/E2E fixture data: (re)writes a handful of published exams, spread
+ * across regions, boards and statuses, into the pipeline tables of the LOCAL
+ * Supabase stack of gabar-core, with its local secret key. The site then reads
+ * them through `web` like in production. Refuses any non-local URL.
+ *
+ * Usage: NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SECRET_KEY=… pnpm --filter @gabar/db db:seed:dev
  */
 
-const url = new URL(requireEnv('GABAR_DATABASE_URL'))
-if (!['localhost', '127.0.0.1', 'postgres'].includes(url.hostname)) {
-  throw new Error(`seed-dev refuses non-local database host: ${url.hostname}`)
+const url = new URL(requireEnv('NEXT_PUBLIC_SUPABASE_URL'))
+if (!['localhost', '127.0.0.1'].includes(url.hostname)) {
+  throw new Error(`seed-dev refuses non-local host: ${url.hostname}`)
 }
+const admin = createClient(url.href, requireEnv('SUPABASE_SECRET_KEY'), {
+  auth: { persistSession: false, autoRefreshToken: false },
+})
 
 interface Fixture {
   slug: string
@@ -135,70 +135,79 @@ const FIXTURES: Fixture[] = [
   },
 ]
 
-function daysFromNow(days: number): Date {
-  return new Date(Date.now() + days * 86_400_000)
+function daysFromNow(days: number): string {
+  return new Date(Date.now() + days * 86_400_000).toISOString()
 }
 
-async function main(): Promise<void> {
-  await resetWebContract()
-  const db = getGabarDb()
-  await truncateGabarTables(db)
+async function check(response: PromiseLike<{ error: unknown }>): Promise<void> {
+  const { error } = await response
+  if (error) throw new Error(`seed-dev: ${JSON.stringify(error)}`)
+}
 
-  for (const [i, f] of FIXTURES.entries()) {
-    await seedExam(db, {
-      exam: {
-        slug: f.slug,
-        name: f.name,
-        examiningBoard: f.board,
-        institution: f.institution,
-        state: f.state,
-        city: f.city,
-        region: f.region,
-        status: f.status,
-        vacancies: f.vacancies,
-        salaryLowerBound: f.salary,
-        scrapedAt: daysFromNow(-i),
-        registrationStart: daysFromNow(f.daysToClose - 30),
-        registrationEnd: daysFromNow(f.daysToClose),
-        examDate: daysFromNow(f.daysToClose + 45)
-          .toISOString()
-          .slice(0, 10),
-        registrationUrl: `https://example.com/${f.slug}/inscricao`,
-        sourceUrl: `https://example.com/${f.slug}`,
-      },
-      positions: [
-        {
-          title: `Cargo principal — ${f.level}`,
-          level: f.level,
-          salary: f.salary,
-          vacancies: f.vacancies,
-        },
-      ],
-      documents: [
-        {
-          slug: 'edital',
-          title: 'Edital de abertura',
-          url: `https://example.com/${f.slug}/edital.pdf`,
-          date: daysFromNow(f.daysToClose - 31)
-            .toISOString()
-            .slice(0, 10),
-          type: 'notice',
-          content: {
-            markdown: `# ${f.name}\n\n## Inscrições\n\nVagas: ${f.vacancies}. Remuneração inicial: R$ ${f.salary}.`,
-            extractedAt: new Date(),
-            modelVersion: 'seed-dev',
-          },
-        },
-      ],
+// Children go with the exam (ON DELETE CASCADE).
+await check(
+  admin
+    .from('exams')
+    .delete()
+    .in(
+      'slug',
+      FIXTURES.map((f) => f.slug),
+    ),
+)
+
+for (const [i, f] of FIXTURES.entries()) {
+  const id = crypto.randomUUID()
+  await check(
+    admin.from('exams').insert({
+      id,
+      slug: f.slug,
+      name: f.name,
+      examining_board: f.board,
+      institution: f.institution,
+      state: f.state,
+      city: f.city,
+      region: f.region,
+      status: f.status,
+      published: true,
+      vacancies: f.vacancies,
+      salary_lower_bound: f.salary,
+      scraped_at: daysFromNow(-i),
+      registration_start: daysFromNow(f.daysToClose - 30),
+      registration_end: daysFromNow(f.daysToClose),
+      exam_date: daysFromNow(f.daysToClose + 45).slice(0, 10),
+      registration_url: `https://example.com/${f.slug}/inscricao`,
+      source_url: `https://example.com/${f.slug}`,
+    }),
+  )
+  await check(
+    admin.from('exam_positions').insert({
+      exam_id: id,
+      title: `Cargo principal — ${f.level}`,
+      level: f.level,
+      salary: f.salary,
+      vacancies: f.vacancies,
+    }),
+  )
+  const { data, error } = await admin
+    .from('exam_documents')
+    .insert({
+      exam_id: id,
+      slug: 'edital',
+      title: 'Edital de abertura',
+      url: `https://example.com/${f.slug}/edital.pdf`,
+      date: daysFromNow(f.daysToClose - 31).slice(0, 10),
+      type: 'notice',
     })
-  }
-  console.log(
-    `seed-dev: ${FIXTURES.length} exams seeded into ${url.hostname}:${url.port}${url.pathname}`,
+    .select('id')
+    .returns<{ id: number }[]>()
+  if (error) throw new Error(`seed-dev: ${JSON.stringify(error)}`)
+  await check(
+    admin.from('document_contents').insert({
+      document_id: data[0]?.id,
+      markdown: `# ${f.name}\n\n## Inscrições\n\nVagas: ${f.vacancies}. Remuneração inicial: R$ ${f.salary}.`,
+      extracted_at: new Date().toISOString(),
+      model_version: 'seed-dev',
+    }),
   )
 }
-
-try {
-  await main()
-} finally {
-  await closeGabarDb()
-}
+console.log(`seed-dev: ${FIXTURES.length} exams seeded into ${url.host}`)

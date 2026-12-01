@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: 'Política de privacidade do Gabar.',
 }
 
-const LAST_UPDATED = '2026-11-23'
+const LAST_UPDATED = '2026-12-01'
 const CONTACT_EMAIL = 'privacidade@cbrl.dev'
 
 export default function PrivacidadePage() {
@@ -24,32 +24,14 @@ export default function PrivacidadePage() {
         </p>
 
         <h2>Quais dados coletamos</h2>
-        <p>Hoje o Gabar coleta apenas:</p>
-        <ul>
-          <li>
-            <strong>E-mail</strong>, quando você entra na lista de espera. Base legal: consentimento
-            (LGPD Art. 7º, I).
-          </li>
-        </ul>
         <p>
-          Não coletamos CPF, telefone, endereço ou qualquer outro dado pessoal nesta fase. Quando o
-          produto ganhar contas e funcionalidades autenticadas, esta política será atualizada e
-          comunicada.
+          Hoje o Gabar não pede nem armazena dados pessoais: não há cadastro, formulário nem conta.
+          Você navega pelos concursos sem informar nada sobre você.
         </p>
-
-        <h2>Por que coletamos</h2>
-        <ul>
-          <li>
-            <strong>Lista de espera</strong>: para avisar você quando o produto estiver disponível.
-            Não enviamos marketing de terceiros e não compartilhamos sua lista com ninguém.
-          </li>
-        </ul>
-
-        <h2>Quanto tempo guardamos</h2>
         <p>
-          Mantemos seu e-mail na lista de espera enquanto o produto estiver em fase de
-          pré-lançamento ou até você solicitar a remoção. Após o lançamento, e-mails de pessoas que
-          não converterem em conta serão eliminados em até 12 meses.
+          A lista de espera do pré-lançamento foi encerrada com a abertura do Gabar, e todos os
+          e-mails que ela guardava foram eliminados. Quando o produto ganhar contas e
+          funcionalidades autenticadas, esta política será atualizada e comunicada.
         </p>
 
         <h2>Com quem compartilhamos</h2>
@@ -59,11 +41,8 @@ export default function PrivacidadePage() {
             <strong>Vercel</strong>: hospedagem do site e medição anônima de audiência, sem cookies.
           </li>
           <li>
-            <strong>Supabase</strong>: banco de dados onde fica o seu e-mail, em servidores em São
+            <strong>Supabase</strong>: banco de dados dos concursos publicados, em servidores em São
             Paulo.
-          </li>
-          <li>
-            <strong>Cloudflare</strong>: verificação anti-bot no formulário de lista de espera.
           </li>
         </ul>
         <p>
@@ -112,7 +91,11 @@ export default function PrivacidadePage() {
         <h2>Histórico de versões</h2>
         <ul>
           <li>
-            <strong>{LAST_UPDATED}</strong>: medição anônima de audiência, sem cookies.
+            <strong>{LAST_UPDATED}</strong>: fim da lista de espera e eliminação dos e-mails; o
+            Gabar não pede nem armazena dados pessoais.
+          </li>
+          <li>
+            <strong>2026-11-23</strong>: medição anônima de audiência, sem cookies.
           </li>
           <li>
             <strong>2026-11-21</strong>: versão inicial publicada com o lançamento da lista de

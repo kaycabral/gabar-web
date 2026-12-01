@@ -1,11 +1,6 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { Footer } from './Footer'
-
-vi.mock('@/app/actions/waitlist', () => ({
-  joinWaitlist: vi.fn(),
-}))
 
 describe('Footer', () => {
   it('renderiza o texto de copyright', () => {
@@ -30,11 +25,15 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: 'Como funciona' })).toHaveAttribute('href', '/#metodo')
   })
 
-  it('renderiza links de concursos como botões que abrem a waitlist', async () => {
+  it('renderiza links de concursos para as páginas do site', () => {
     render(<Footer />)
-    const button = screen.getByRole('button', { name: 'Categorias' })
-    expect(button).toBeInTheDocument()
-    await userEvent.click(button)
-    expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Categorias' })).toHaveAttribute(
+      'href',
+      '/concursos/categorias',
+    )
+    expect(screen.getByRole('link', { name: 'Todos os concursos' })).toHaveAttribute(
+      'href',
+      '/concursos',
+    )
   })
 })

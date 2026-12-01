@@ -1,13 +1,13 @@
 import { PillButton } from '@/components/PillButton'
 import { StatPair } from '@/components/landing/StatPair'
 import type { LandingStats } from '@/lib/exams-api'
+import Link from 'next/link'
 
 interface HeroProps {
-  onOpenWaitlist: () => void
   stats: LandingStats
 }
 
-export function Hero({ onOpenWaitlist, stats }: HeroProps) {
+export function Hero({ stats }: HeroProps) {
   const statRows = [
     { value: stats.totalExams.toLocaleString('pt-BR'), label: 'Editais monitorados' },
     { value: stats.activeExams.toLocaleString('pt-BR'), label: 'Concursos ativos' },
@@ -32,10 +32,9 @@ export function Hero({ onOpenWaitlist, stats }: HeroProps) {
           </p>
 
           <div className="flex flex-col gap-2.5">
-            <PillButton type="button" onClick={onOpenWaitlist}>
-              Entrar na lista de espera
+            <PillButton asChild>
+              <Link href="/concursos">Explorar concursos</Link>
             </PillButton>
-            <span className="text-meta text-muted-foreground pl-1">Acesso antecipado</span>
           </div>
         </aside>
       </div>

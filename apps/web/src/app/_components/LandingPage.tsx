@@ -1,7 +1,4 @@
-'use client'
-
 import type { LandingStats } from '@/lib/exams-api'
-import { useState } from 'react'
 import { Comparison } from './Comparison'
 import { CTA } from './CTA'
 import { FAQ } from './FAQ'
@@ -13,21 +10,12 @@ import { MatchHighlight } from './MatchHighlight'
 import { Nav } from './Nav'
 import { Problem } from './Problem'
 import { Quote } from './Quote'
-import { WaitlistModal } from './WaitlistModal'
 
 interface LandingPageProps {
   stats: LandingStats
 }
 
 export function LandingPage({ stats }: LandingPageProps) {
-  const [open, setOpen] = useState(false)
-  const [modalKey, setModalKey] = useState(0)
-
-  function handleOpen() {
-    setModalKey((k) => k + 1)
-    setOpen(true)
-  }
-
   return (
     <div className="bg-background text-foreground overflow-x-hidden">
       <a
@@ -38,18 +26,17 @@ export function LandingPage({ stats }: LandingPageProps) {
       </a>
       <Nav />
       <main id="main-content">
-        <Hero onOpenWaitlist={handleOpen} stats={stats} />
+        <Hero stats={stats} />
         <Problem />
         <Features />
-        <MatchHighlight onOpenWaitlist={handleOpen} />
+        <MatchHighlight />
         <HowItWorks />
         <Comparison />
         <FounderStory />
         <Quote />
-        <CTA onOpenWaitlist={handleOpen} />
+        <CTA />
         <FAQ />
       </main>
-      <WaitlistModal key={modalKey} open={open} onOpenChange={setOpen} />
     </div>
   )
 }

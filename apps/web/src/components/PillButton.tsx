@@ -59,7 +59,8 @@ export const PillButton = forwardRef<HTMLButtonElement, PillButtonProps>(functio
       )}
       {...rest}
     >
-      <span>{children}</span>
+      {/* asChild: the child (a link) becomes the pill and keeps the arrow. */}
+      {asChild ? <Slot.Slottable>{children}</Slot.Slottable> : <span>{children}</span>}
       {trailing !== false ? (
         <span aria-hidden className={trailingSizeClass[size]}>
           {trailing}

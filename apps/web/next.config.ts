@@ -1,8 +1,6 @@
 import { commitSha, cspDirectives, devOrigins, withSecurityHeaders } from '@cbrl/next/config'
 import type { NextConfig } from 'next'
 
-const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com'
-
 const nextConfig: NextConfig = {
   cacheComponents: true,
   typedRoutes: true,
@@ -40,13 +38,9 @@ const nextConfig: NextConfig = {
 }
 
 // Defense in depth. The site is public and read-only, with no auth.
-// The browser only talks to same-origin routes and Cloudflare Turnstile.
+// The browser only talks to same-origin routes.
 export default withSecurityHeaders(nextConfig, {
-  csp: cspDirectives({
-    'script-src': [TURNSTILE_ORIGIN],
-    'connect-src': [TURNSTILE_ORIGIN],
-    'frame-src': [TURNSTILE_ORIGIN],
-  }),
+  csp: cspDirectives(),
   cspMode: 'report-only',
   reportPath: '/api/csp-report',
 })

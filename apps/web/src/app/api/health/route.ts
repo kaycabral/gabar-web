@@ -3,7 +3,7 @@
 // which keeps the Supabase Free project from pausing after 7 idle days.
 //
 // `commit` is injected at build time (see next.config.ts). `healthRoute` awaits
-// `connection()`, so every hit really reaches Postgres.
+// `connection()`, so every hit really reaches the Data API.
 
 import { logger } from '@cbrl/log'
 import { healthRoute } from '@cbrl/next/server'

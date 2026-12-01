@@ -3,6 +3,7 @@
 // the site reads with the publishable key: a Storage policy only lets it read
 // texts of documents of published exams.
 
+import { supabasePublicConfig } from '@cbrl/supabase'
 import { gunzipSync } from 'node:zlib'
 import 'server-only'
 
@@ -14,12 +15,13 @@ export interface DocumentTextSource {
 }
 
 function storageConfig(): { url: string; key: string } {
-  const url = process.env.GABAR_SUPABASE_URL
-  const key = process.env.GABAR_SUPABASE_PUBLISHABLE_KEY
-  if (!url || !key) {
-    throw new Error('GABAR_SUPABASE_URL and GABAR_SUPABASE_PUBLISHABLE_KEY are required')
+  const config = supabasePublicConfig()
+  if (!config) {
+    throw new Error(
+      'NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are required',
+    )
   }
-  return { url: url.replace(/\/+$/, ''), key }
+  return { url: config.url.replace(/\/+$/, ''), key: config.key }
 }
 
 /**

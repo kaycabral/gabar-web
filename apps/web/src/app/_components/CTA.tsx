@@ -1,20 +1,17 @@
 import { PageSection } from '@/components/PageSection'
 import { PillButton } from '@/components/PillButton'
 import { SectionHeader } from '@/components/SectionHeader'
+import Link from 'next/link'
 
-interface CTAProps {
-  onOpenWaitlist: () => void
-}
-
-export function CTA({ onOpenWaitlist }: CTAProps) {
+export function CTA() {
   return (
     <PageSection
-      id="lista-de-espera"
+      id="comecar"
       tone="ink"
       size="none"
       className="overflow-clip pt-32 pb-36 md:pt-40 md:pb-44 lg:pt-44"
     >
-      <SectionHeader label="Fim · começo" meta="Lista de espera" tone="dark" />
+      <SectionHeader label="Fim · começo" meta="Aberto" tone="dark" />
 
       <h2 className="text-display-xl text-background max-w-5xl">
         A vaga é sua.
@@ -25,15 +22,14 @@ export function CTA({ onOpenWaitlist }: CTAProps) {
 
       <div className="mt-16 flex flex-col justify-between gap-10 border-t border-white/10 pt-14 lg:flex-row lg:items-end">
         <p className="text-background/65 max-w-xl text-[1.1875rem] leading-[1.6]">
-          Entre na lista de espera e seja um dos primeiros a testar o Gabar. Acesso antecipado à
-          beta fechada.
+          O Gabar está aberto. Explore os concursos publicados, filtre por região, banca e salário e
+          leia os editais em um só lugar.
         </p>
 
         <div className="flex flex-col items-start gap-3 lg:items-end">
-          <PillButton type="button" variant="accent" size="lg" onClick={onOpenWaitlist}>
-            Entrar na lista de espera
+          <PillButton asChild variant="accent" size="lg">
+            <Link href="/concursos">Ver concursos</Link>
           </PillButton>
-          <span className="text-meta text-background/55">+ 100 pessoas já entraram</span>
         </div>
       </div>
     </PageSection>
