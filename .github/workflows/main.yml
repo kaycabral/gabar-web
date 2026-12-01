@@ -46,10 +46,14 @@ jobs:
     if: >-
       always() && needs.provenance.result == 'success' &&
       (needs.provenance.outputs.verified == 'true' || needs.checks.result == 'success')
-    uses: kaycabral/toolkit/.github/workflows/vercel-deploy.yml@c905302b418b8f1bac084f49120324ee33429f5f # main
+    uses: kaycabral/toolkit/.github/workflows/vercel-deploy.yml@fdb39a1102b2398946450c52adef42086c65ba8e # main
     with:
       environment: production
       project-id: ${{ vars.VERCEL_PROJECT_ID }}
+      # The build prerenders from the database, and Vercel never pulls Sensitive
+      # variables: this environment secret holds the build-only read-only role
+      # (docs/deploy.md), never the runtime credential.
+      build-secrets: GABAR_DATABASE_URL
     # Required for the called job to read its environment's VERCEL_TOKEN.
     secrets: inherit # zizmor: ignore[secrets-inherit]
     permissions:
