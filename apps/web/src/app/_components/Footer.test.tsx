@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Footer } from './Footer'
 
-vi.mock('@/app/actions/waitlist', () => ({
-  joinWaitlist: vi.fn(),
+vi.mock('@/lib/waitlist', () => ({
+  submitWaitlist: vi.fn(),
 }))
 
 describe('Footer', () => {

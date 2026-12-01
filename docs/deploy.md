@@ -13,4 +13,8 @@ O build pré-renderiza páginas lendo a Data API do Supabase. Build e runtime us
 - `NEXT_PUBLIC_SUPABASE_URL`: URL do projeto Supabase do Gabar;
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: a publishable key (papel `anon`). O `anon` só lê as colunas que o schema `web` concede e só escreve pela `web.subscribe_waitlist`.
 
-Não há credencial de banco nem secret key no site, nem secret de build nos environments do GitHub.
+E uma variável **Sensitive**, só de runtime (o build não precisa dela):
+
+- `SUPABASE_SECRET_KEY`: a secret key do projeto. Usada só por `POST /api/waitlist` (`src/lib/service-db.ts`, importável apenas de `src/app/api/**`), depois de verificar o token do Turnstile, para chamar `web.subscribe_waitlist`, que o `anon` não alcança. A resposta é sempre sucesso, sem revelar se o e-mail já estava na lista.
+
+Não há credencial de banco nem secret de build nos environments do GitHub.

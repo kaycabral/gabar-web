@@ -1,5 +1,6 @@
 // Queries against the LOCAL Supabase stack of gabar-core, through the Data
-// API, as `anon` with the publishable key: proves the columns the site reads
+// API, as `anon` with the publishable key (the waitlist with the service
+// role, as the site's route handler does): proves the columns the site reads
 // are granted, the filters and the mapping. Fixtures are written with the
 // local secret key into the pipeline tables and removed afterwards. The full
 // grant/RLS matrix is gabar-core's pgTAP. Run: `pnpm --filter @gabar/db
@@ -33,7 +34,13 @@ if (!['localhost', '127.0.0.1'].includes(new URL(url).hostname)) {
 }
 
 const options = { auth: { persistSession: false, autoRefreshToken: false } }
-const admin = createClient(url, requireEnv('SUPABASE_SECRET_KEY'), options)
+const secretKey = requireEnv('SUPABASE_SECRET_KEY')
+const admin = createClient(url, secretKey, options)
+// The site's server client for the waitlist (apps/web/src/lib/service-db.ts).
+const service: GabarClient = createClient<Database, 'web'>(url, secretKey, {
+  ...options,
+  db: { schema: 'web' },
+})
 const db: GabarClient = createClient<Database, 'web'>(
   url,
   requireEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY'),
@@ -164,10 +171,14 @@ describe('reads as anon', () => {
   })
 })
 
-describe('waitlist as anon', () => {
-  it('signs up, and a second sign-up says nothing', async () => {
-    await joinWaitlist(db, `  ${email.toUpperCase()} `)
-    await joinWaitlist(db, email)
+describe('waitlist', () => {
+  it('is closed to anon', async () => {
+    await expect(joinWaitlist(db, email)).rejects.toThrow('(42501)')
+  })
+
+  it('signs up with the service-role client, and a second sign-up says nothing', async () => {
+    await joinWaitlist(service, `  ${email.toUpperCase()} `)
+    await joinWaitlist(service, email)
     const { count } = await admin
       .from('waitlist')
       .select('id', { count: 'exact', head: true })
@@ -176,6 +187,6 @@ describe('waitlist as anon', () => {
   })
 
   it('rejects an invalid email', async () => {
-    await expect(joinWaitlist(db, 'not-an-email')).rejects.toThrow('(22023)')
+    await expect(joinWaitlist(service, 'not-an-email')).rejects.toThrow('(22023)')
   })
 })

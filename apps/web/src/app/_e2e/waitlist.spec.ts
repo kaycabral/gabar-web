@@ -33,3 +33,13 @@ test.describe('WaitlistModal', () => {
     await expect(page.getByRole('dialog')).toBeHidden()
   })
 })
+
+// Full sign-up through POST /api/waitlist against the local stack (Turnstile
+// is skipped locally: no site key, no secret).
+test('enviar um e-mail válido mostra a confirmação', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Entrar na lista de espera' }).first().click()
+  await page.getByPlaceholder('seu@email.com').fill(`e2e-${Date.now()}@example.org`)
+  await page.getByRole('button', { name: 'Entrar na lista' }).click()
+  await expect(page.getByRole('heading', { name: 'Você está na lista!', level: 3 })).toBeVisible()
+})

@@ -62,5 +62,3 @@ export const listActiveByBoard = (boards: string[], limit: number) =>
   queries.listActiveByBoard(db(), boards, limit)
 export const getExamTotals = () => queries.getExamTotals(db())
 export const getMaxSalaryLowerBound = () => queries.getMaxSalaryLowerBound(db())
-
-export const joinWaitlist = (email: string) => queries.joinWaitlist(db(), email)

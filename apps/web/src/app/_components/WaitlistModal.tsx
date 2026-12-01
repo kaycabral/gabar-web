@@ -1,8 +1,8 @@
 'use client'
 
-import { joinWaitlist, type WaitlistState } from '@/app/actions/waitlist'
 import { DialogCloseButton } from '@/components/DialogCloseButton'
 import { Turnstile } from '@/components/Turnstile'
+import { submitWaitlist, type WaitlistState } from '@/lib/waitlist'
 import {
   Button,
   Dialog,
@@ -26,7 +26,7 @@ interface WaitlistModalProps {
 const initialState: WaitlistState = { status: 'idle' }
 
 export function WaitlistModal({ open, onOpenChange }: WaitlistModalProps) {
-  const [state, action, isPending] = useActionState(joinWaitlist, initialState)
+  const [state, action, isPending] = useActionState(submitWaitlist, initialState)
   const [turnstileToken, setTurnstileToken] = useState<string>('')
 
   const handleVerify = useCallback((token: string) => setTurnstileToken(token), [])

@@ -3,8 +3,8 @@ import * as React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { WaitlistModal } from './WaitlistModal'
 
-vi.mock('@/app/actions/waitlist', () => ({
-  joinWaitlist: vi.fn(),
+vi.mock('@/lib/waitlist', () => ({
+  submitWaitlist: vi.fn(),
 }))
 
 // useActionState: [state, action, isPending]

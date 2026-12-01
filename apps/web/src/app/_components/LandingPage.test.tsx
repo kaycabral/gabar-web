@@ -3,8 +3,8 @@ import type React from 'react'
 import { describe, it, vi } from 'vitest'
 import { LandingPage } from './LandingPage'
 
-vi.mock('@/app/actions/waitlist', () => ({
-  joinWaitlist: vi.fn(),
+vi.mock('@/lib/waitlist', () => ({
+  submitWaitlist: vi.fn(),
 }))
 
 vi.mock('next/navigation', () => ({

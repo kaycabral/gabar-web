@@ -20,7 +20,7 @@ src/
 │   ├── privacidade/, termos/ # Páginas legais
 │   ├── api/health/           # /api/health → { status, commit, database }
 │   ├── api/csp-report/       # Recebe relatórios de violação de CSP
-│   └── actions/waitlist.ts   # Server action — lista de espera
+│   ├── api/waitlist/         # POST: Turnstile → web.subscribe_waitlist (service role)
 ├── components/
 └── lib/
     ├── db.ts                 # Cliente da Data API (server-only, anon)
@@ -42,7 +42,7 @@ src/
 
 ## Configuração
 
-`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` apontam pro projeto Supabase do Gabar (só a publishable key: o `anon` lê só o que o schema `web` concede). Em dev, a stack local do pipeline (ver README da raiz); `pnpm --filter @gabar/web db:seed` popula dados de exemplo nela.
+`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` apontam pro projeto Supabase do Gabar (só a publishable key: o `anon` lê só o que o schema `web` concede). `SUPABASE_SECRET_KEY` (server-only) serve só a `POST /api/waitlist`, depois do Turnstile. Em dev, a stack local do pipeline (ver README da raiz); `pnpm --filter @gabar/web db:seed` popula dados de exemplo nela.
 
 ## Comandos
 
