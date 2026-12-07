@@ -36,7 +36,18 @@ describe('sitemap', () => {
 describe('robots', () => {
   it('allows /concursos and points to the sitemap', () => {
     const result = robots()
-    expect(result.rules).toEqual([{ userAgent: '*', allow: '/' }])
+    expect(result.rules).toContainEqual({ userAgent: '*', allow: '/' })
     expect(result.sitemap).toBe('https://gabar.com.br/sitemap.xml')
+  })
+
+  it('disallows costly crawlers but keeps search engines and link previews', () => {
+    const rules = [robots().rules].flat()
+    const blocked = rules.find((rule) => rule.disallow === '/')
+    expect(blocked?.userAgent).toEqual(
+      expect.arrayContaining(['meta-externalagent', 'meta-webindexer', 'SemrushBot']),
+    )
+    for (const agent of ['Googlebot', 'Bingbot', 'facebookexternalhit']) {
+      expect(blocked?.userAgent).not.toContain(agent)
+    }
   })
 })
