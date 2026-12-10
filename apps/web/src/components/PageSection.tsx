@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils'
-import { SITE_CONTAINER } from '@cbrl/design'
 import type { HTMLAttributes, ReactNode } from 'react'
 
 type Tone = 'paper' | 'sand' | 'ink' | 'accent'
@@ -15,7 +14,7 @@ const toneClass: Record<Tone, string> = {
   paper: 'bg-background text-foreground',
   sand: 'bg-muted text-foreground',
   ink: 'bg-foreground text-background',
-  accent: 'bg-brand text-brand-foreground',
+  accent: 'bg-accent-brand text-accent-brand-foreground',
 }
 
 const sizeClass: Record<NonNullable<PageSectionProps['size']>, string> = {
@@ -36,7 +35,7 @@ export function PageSection({
   return (
     <section
       className={cn(
-        'relative w-full',
+        'relative w-full px-6 sm:px-10 lg:px-14',
         toneClass[tone],
         sizeClass[size],
         divide && 'border-border border-t',
@@ -45,7 +44,7 @@ export function PageSection({
       )}
       {...rest}
     >
-      <div className={SITE_CONTAINER}>{children}</div>
+      {children}
     </section>
   )
 }

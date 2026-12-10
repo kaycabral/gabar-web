@@ -98,8 +98,7 @@ test('combined filters: search + status narrows results with AND logic', async (
   const initialCount = await page.locator('article').count()
 
   await page.getByRole('button', { name: /^filtros/i }).click()
-  await page.getByRole('combobox', { name: /^status$/i }).click()
-  await page.getByRole('option', { name: 'Encerrado' }).click()
+  await page.getByRole('button', { name: 'Encerrado' }).click()
   await page.getByRole('button', { name: /^aplicar/i }).click()
 
   const filteredCount = await page.locator('article').count()

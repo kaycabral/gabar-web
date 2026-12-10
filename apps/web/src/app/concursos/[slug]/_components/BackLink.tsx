@@ -1,7 +1,6 @@
 'use client'
 
 import { toRoute } from '@/lib/route'
-import { Button } from '@cbrl/design'
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
@@ -12,11 +11,12 @@ export default function BackLink() {
   const from = raw.startsWith('/') ? raw : '/concursos'
 
   return (
-    <Button asChild variant="ghost" className="-ms-2.5">
-      <Link href={toRoute(from)}>
-        <ChevronLeft data-icon="inline-start" />
-        Voltar
-      </Link>
-    </Button>
+    <Link
+      href={toRoute(from)}
+      className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
+    >
+      <ChevronLeft className="h-4 w-4" />
+      Voltar
+    </Link>
   )
 }

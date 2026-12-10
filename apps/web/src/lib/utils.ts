@@ -9,11 +9,12 @@ const twMerge = extendTailwindMerge({
     classGroups: {
       'font-size': [
         'text-display-xl',
-        'text-display-lg',
+        'text-display',
         'text-h1',
         'text-h2',
         'text-h3',
         'text-lede',
+        'text-body',
         'text-label',
         'text-caption',
         'text-eyebrow',

@@ -2,8 +2,7 @@ import StatusBadge from '@/components/StatusBadge'
 import { SITE_URL } from '@/lib/constants'
 import { examDescription } from '@/lib/exam-description'
 import { getAllExamSlugs, getExamBySlug } from '@/lib/exams-api'
-import { cn } from '@/lib/utils'
-import { Badge, Button, SITE_CONTAINER, Skeleton } from '@cbrl/design'
+import { Skeleton } from '@cbrl/design'
 import { ChevronLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -17,10 +16,10 @@ import ShareButton from './_components/ShareButton'
 
 function BackLinkFallback() {
   return (
-    <Button variant="ghost" className="-ms-2.5" disabled>
-      <ChevronLeft data-icon="inline-start" />
+    <span className="text-muted-foreground inline-flex items-center gap-1 text-sm">
+      <ChevronLeft className="h-4 w-4" />
       Voltar
-    </Button>
+    </span>
   )
 }
 
@@ -65,17 +64,20 @@ async function ExamContent({ params }: PageProps) {
 
   return (
     <>
-      <nav aria-label="Navegação de volta" className="mb-4 flex items-center justify-between">
+      <nav aria-label="Navegação de volta" className="mb-6 flex items-center justify-between">
         <Suspense fallback={<BackLinkFallback />}>
           <BackLink />
         </Suspense>
         <div className="flex items-center gap-2">
           {process.env.NODE_ENV === 'development' && exam.sourceUrl && (
-            <Badge asChild tone="warning">
-              <a href={exam.sourceUrl} target="_blank" rel="noopener noreferrer">
-                [DEV] Ver fonte
-              </a>
-            </Badge>
+            <a
+              href={exam.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded bg-yellow-200 px-2 py-0.5 text-xs font-medium text-yellow-900 transition-colors hover:bg-yellow-300 dark:bg-yellow-900/40 dark:text-yellow-200 dark:hover:bg-yellow-900/60"
+            >
+              [DEV] Ver fonte
+            </a>
           )}
           <div className="flex items-center gap-2 sm:hidden">
             {exam.status && <StatusBadge status={exam.status} />}
@@ -104,11 +106,11 @@ async function ExamContent({ params }: PageProps) {
 function ExamContentSkeleton() {
   return (
     <>
-      <nav className="mb-4 flex items-center justify-between">
+      <nav className="mb-6 flex items-center justify-between">
         <BackLinkFallback />
         <div className="flex items-center gap-2 sm:hidden">
           <Skeleton className="h-5 w-16" />
-          <Skeleton className="size-8" />
+          <Skeleton className="h-9 w-10" />
         </div>
       </nav>
 
@@ -118,15 +120,16 @@ function ExamContentSkeleton() {
             <Skeleton className="h-8 w-2/3 sm:h-9" />
             <div className="hidden shrink-0 items-center gap-2 sm:flex">
               <Skeleton className="h-5 w-16" />
-              <Skeleton className="h-8 w-32" />
+              <Skeleton className="h-9 w-32" />
             </div>
           </div>
           <Skeleton className="h-5 w-40" />
         </div>
-        <Skeleton className="h-32 rounded-xl" />
+        <Skeleton className="h-40 rounded-lg" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <Skeleton className="h-64 rounded-xl lg:col-span-2" />
-          <Skeleton className="h-64 rounded-xl lg:col-start-3 lg:row-start-1" />
+          <Skeleton className="h-48 rounded-lg lg:col-span-2" />
+          <Skeleton className="h-48 rounded-lg" />
+          <Skeleton className="h-48 rounded-lg lg:col-span-2" />
         </div>
       </div>
     </>
@@ -135,10 +138,10 @@ function ExamContentSkeleton() {
 
 export default function DetailPage({ params }: PageProps) {
   return (
-    <div className={cn(SITE_CONTAINER, 'pt-4 pb-16 sm:pt-8')}>
+    <main className="mx-auto mt-16 w-full max-w-6xl flex-1 px-4 pt-5 pb-10 sm:px-6 sm:pt-10 lg:px-8">
       <Suspense fallback={<ExamContentSkeleton />}>
         <ExamContent params={params} />
       </Suspense>
-    </div>
+    </main>
   )
 }

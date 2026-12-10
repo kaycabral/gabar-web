@@ -1,9 +1,24 @@
+import { ThemeProvider, themeInitScript } from '@/components/ThemeProvider'
 import { WebAnalytics } from '@/components/WebAnalytics'
-import { ThemeProvider } from '@cbrl/design'
+import { cn } from '@/lib/utils'
 import type { Metadata, Viewport } from 'next'
+import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
+import Script from 'next/script'
 import { Footer } from './_components/Footer'
-import { Nav } from './_components/Nav'
 import './globals.css'
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans', preload: false })
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  preload: false,
+})
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
+  axes: ['opsz'],
+  preload: false,
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://gabar.com.br'),
@@ -27,21 +42,23 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="pt-BR"
       data-scroll-behavior="smooth"
-      className="h-full antialiased"
+      className={cn(
+        'h-full',
+        'antialiased',
+        geist.variable,
+        geistMono.variable,
+        bricolage.variable,
+      )}
       suppressHydrationWarning
     >
+      <head>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
+      </head>
       <body className="flex min-h-full flex-col">
-        <ThemeProvider disableTransitionOnChange>
-          <a
-            href="#main-content"
-            className="focus-visible:bg-background focus-visible:ring-ring focus-visible:text-foreground sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-(--z-toast) focus-visible:rounded-md focus-visible:px-4 focus-visible:py-2 focus-visible:ring-2"
-          >
-            Pular para o conteúdo
-          </a>
-          <Nav />
-          <main id="main-content" className="flex flex-1 flex-col">
-            {children}
-          </main>
+        <ThemeProvider defaultTheme="system">
+          {children}
           <Footer />
         </ThemeProvider>
         {process.env.VERCEL_ENV === 'production' ? <WebAnalytics /> : null}

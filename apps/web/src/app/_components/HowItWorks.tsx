@@ -38,7 +38,7 @@ export function HowItWorks() {
       <SectionHeader label="Método" meta="04 passos · ritmo diário" tone="dark" />
 
       <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-        <h2 className="text-display-lg text-background max-w-4xl">
+        <h2 className="text-display text-background max-w-4xl">
           Você foca no estudo. A IA cuida do resto.
         </h2>
         <p className="text-background/60 max-w-sm pb-3 text-[1.0625rem] leading-relaxed">
@@ -59,7 +59,7 @@ export function HowItWorks() {
             }
           >
             <div className="flex items-center justify-between">
-              <span className="font-display text-brand text-[3.5rem] leading-none font-extrabold tracking-[-0.035em] md:text-[4rem]">
+              <span className="font-display text-accent-brand text-[3.5rem] leading-none font-extrabold tracking-[-0.035em] md:text-[4rem]">
                 {step.n}
               </span>
               <span className="text-meta text-background/55">{step.eta}</span>

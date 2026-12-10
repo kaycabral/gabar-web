@@ -37,11 +37,13 @@ export default function Info({ exam }: InfoProps) {
     <Card>
       <CardContent>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map(({ key, value }) => (
               <div key={key} className="flex flex-col gap-0.5">
-                <dt className="text-muted-foreground text-xs">{ITEM_LABELS[key]}</dt>
-                <dd className="text-card-foreground text-ui font-medium">{value}</dd>
+                <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                  {ITEM_LABELS[key]}
+                </dt>
+                <dd className="text-card-foreground text-sm font-semibold">{value}</dd>
               </div>
             ))}
           </dl>

@@ -34,7 +34,7 @@ export function FeatureRow({
       )}
     >
       <div className="flex items-center justify-between md:contents">
-        <span className={cn('text-eyebrow text-brand md:pt-3', isSoon && 'opacity-60')}>
+        <span className={cn('text-eyebrow text-accent-brand md:pt-3', isSoon && 'opacity-60')}>
           {index}
         </span>
         {(() => {
@@ -49,7 +49,7 @@ export function FeatureRow({
             return (
               <Link
                 href={href}
-                className="text-eyebrow text-foreground hover:text-brand cursor-pointer transition-colors md:order-last md:pt-3.5 md:text-right"
+                className="text-eyebrow text-foreground hover:text-accent-brand cursor-pointer transition-colors md:order-last md:pt-3.5 md:text-right"
               >
                 {actionLabel}
               </Link>

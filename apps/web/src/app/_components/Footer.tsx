@@ -1,7 +1,5 @@
-import { BrandMark } from '@/components/BrandMark'
+import { Logomark } from '@/components/Logomark'
 import { FooterLinkColumn, type FooterLink } from '@/components/landing/FooterLinkColumn'
-import { cn } from '@/lib/utils'
-import { SITE_CONTAINER, SiteBrand, Typography } from '@cbrl/design'
 
 export function Footer() {
   const siteMap: { title: string; links: FooterLink[] }[] = [
@@ -34,44 +32,40 @@ export function Footer() {
   ]
 
   return (
-    <footer className="border-border bg-background text-foreground border-t">
-      <div className={cn(SITE_CONTAINER, 'pt-16 pb-10 sm:pt-20')}>
-        <div className="flex flex-col gap-12 pb-14 lg:flex-row lg:justify-between lg:gap-24">
-          <div className="flex max-w-md flex-col gap-4">
-            <SiteBrand href="/" mark={<BrandMark />} className="w-fit">
-              gabar
-            </SiteBrand>
-            <Typography variant="muted" className="text-pretty">
-              A plataforma all-in-one de concursos com IA. Menos caos, mais método. Feito em Manaus
-              para concurseiros de todo o Brasil.
-            </Typography>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-16 gap-y-10 sm:grid-cols-3 lg:gap-x-24">
-            {siteMap.map((section) => (
-              <FooterLinkColumn key={section.title} title={section.title} links={section.links} />
-            ))}
-          </div>
-        </div>
-
-        <div className="border-border flex flex-col justify-between gap-4 border-t pt-8 sm:flex-row sm:items-center">
-          <p className="text-meta text-muted-foreground">
-            © 2026 Gabar · Feito com{' '}
-            <span className="text-brand" aria-hidden>
-              ♥
-            </span>{' '}
-            por{' '}
-            <a
-              href="https://www.linkedin.com/in/kayroncabral"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground hover:text-muted-foreground underline-offset-4 transition-colors hover:underline"
-            >
-              Kayron Cabral
-            </a>
+    <footer className="border-border bg-background text-foreground border-t px-6 pt-24 pb-12 sm:px-10 lg:px-14">
+      <div className="flex flex-col gap-16 pb-20 lg:flex-row lg:justify-between lg:gap-24">
+        <div className="flex max-w-md flex-col gap-6">
+          <Logomark size="lg" />
+          <p className="text-muted-foreground text-[0.9375rem] leading-relaxed">
+            A plataforma all-in-one de concursos com IA. Menos caos, mais método. Feito em Manaus
+            para concurseiros de todo o Brasil.
           </p>
-          <p className="text-meta text-muted-foreground">Manaus · Brasil</p>
         </div>
+
+        <div className="grid grid-cols-2 gap-x-16 gap-y-10 sm:grid-cols-3 lg:gap-x-24">
+          {siteMap.map((section) => (
+            <FooterLinkColumn key={section.title} title={section.title} links={section.links} />
+          ))}
+        </div>
+      </div>
+
+      <div className="border-border flex flex-col justify-between gap-4 border-t pt-8 sm:flex-row sm:items-center">
+        <p className="text-meta text-muted-foreground">
+          © 2026 Gabar · Feito com{' '}
+          <span className="text-accent-brand" aria-hidden>
+            ♥
+          </span>{' '}
+          por{' '}
+          <a
+            href="https://www.linkedin.com/in/kayroncabral"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground hover:text-muted-foreground underline-offset-2 transition-colors hover:underline"
+          >
+            Kayron Cabral
+          </a>
+        </p>
+        <p className="text-meta text-muted-foreground">Manaus · Brasil</p>
       </div>
     </footer>
   )

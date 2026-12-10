@@ -1,3 +1,4 @@
+import { PageShell } from '@/components/PageShell'
 import type { ExamFilters } from '@/lib/exams-api'
 import {
   getCities,
@@ -8,8 +9,7 @@ import {
 } from '@/lib/exams-api'
 import type { ExamSort } from '@/lib/filters'
 import { DEFAULT_SORT } from '@/lib/filters'
-import { cn } from '@/lib/utils'
-import { SITE_CONTAINER, Skeleton } from '@cbrl/design'
+import { Container, Skeleton } from '@cbrl/design'
 import type { BrazilianRegion } from '@gabar/shared'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
@@ -85,29 +85,22 @@ export default function ExamsPage({ searchParams }: PageProps) {
   return (
     <Suspense
       fallback={
-        <div className={cn(SITE_CONTAINER, 'flex flex-col gap-6 pt-6 pb-16 sm:pt-10')}>
-          <Skeleton className="h-4 w-36" />
-          <div className="flex max-w-2xl flex-col gap-3">
-            <Skeleton className="h-3 w-40" />
-            <Skeleton className="h-10 w-full max-w-lg" />
-            <Skeleton className="h-5 w-full max-w-xl" />
-          </div>
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-11 w-full rounded-full md:h-8 md:max-w-md md:rounded-md" />
-            <Skeleton className="h-8 w-24 shrink-0" />
-          </div>
-          <div className="border-border flex items-center justify-between border-b pb-3">
-            <Skeleton className="h-5 w-44" />
-            <Skeleton className="h-7 w-28" />
-          </div>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 9 }).map((_, i) => (
-              <li key={i} className={i >= 3 ? 'max-sm:hidden' : undefined}>
-                <CardSkeleton />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <PageShell>
+          <Container size="lg" gutter="md" className="pt-4 pb-6 sm:pt-10 sm:pb-8 md:pt-12">
+            <div className="flex flex-col gap-8">
+              <Skeleton className="h-6 w-40" />
+              <Skeleton className="h-16 w-full max-w-[700px]" />
+              <Skeleton className="h-14 w-full" />
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                {Array.from({ length: 9 }).map((_, i) => (
+                  <li key={i} className={i >= 6 ? 'hidden sm:block' : undefined}>
+                    <CardSkeleton />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </PageShell>
       }
     >
       <ExamListContent searchParams={searchParams} />

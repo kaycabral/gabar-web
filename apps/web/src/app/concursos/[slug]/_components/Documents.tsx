@@ -1,7 +1,7 @@
 'use client'
 
 import { formatShortDate } from '@/lib/date'
-import { Button, List, Tabs, TabsContent, TabsList, TabsTrigger, Typography } from '@cbrl/design'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@cbrl/design'
 import type { DocumentType, Exam, ExamDocument } from '@gabar/shared'
 import { ExternalLinkIcon, EyeIcon, FileTextIcon } from 'lucide-react'
 import Link from 'next/link'
@@ -29,41 +29,47 @@ interface DocumentsProps {
   examSlug: string
 }
 
-/** Rows open the original document in a new tab (it lives on the source's site). */
-function ExternalLink({ children, ...props }: React.ComponentProps<'a'>) {
+function DocumentLink({ doc, examSlug }: { doc: ExamDocument; examSlug: string }) {
   return (
-    <a {...props} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
+    <div className="bg-card hover:bg-accent focus-within:ring-ring flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm transition-colors focus-within:ring-2 focus-within:ring-offset-2 focus-within:outline-none">
+      <a
+        href={doc.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${doc.title} – ${formatShortDate(doc.date)} (abre em nova aba)`}
+        className="text-card-foreground flex min-w-0 flex-1 items-center gap-2 font-medium"
+      >
+        {doc.format === 'link' ? (
+          <ExternalLinkIcon className="text-muted-foreground h-4 w-4 shrink-0" />
+        ) : (
+          <FileTextIcon className="text-muted-foreground h-4 w-4 shrink-0" />
+        )}
+        <span className="truncate">{doc.title}</span>
+      </a>
+      <div className="flex shrink-0 items-center gap-2">
+        {doc.hasContent && doc.slug && (
+          <Link
+            href={`/concursos/${examSlug}/documento/${doc.slug}`}
+            className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-xs transition-colors"
+            aria-label={`Ver conteúdo de ${doc.title}`}
+          >
+            <EyeIcon className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Ver</span>
+          </Link>
+        )}
+        <span className="text-muted-foreground text-xs">{formatShortDate(doc.date)}</span>
+      </div>
+    </div>
   )
 }
 
 function DocumentList({ documents, examSlug }: { documents: ExamDocument[]; examSlug: string }) {
   return (
-    <List
-      items={documents}
-      getKey={(doc) => doc.url}
-      linkComponent={ExternalLink}
-      renderItem={(doc) => ({
-        icon: doc.format === 'link' ? <ExternalLinkIcon /> : <FileTextIcon />,
-        title: doc.title,
-        description: formatShortDate(doc.date),
-        href: doc.url,
-        linkLabel: `${doc.title} – ${formatShortDate(doc.date)} (abre em nova aba)`,
-        actions:
-          doc.hasContent && doc.slug ? (
-            <Button asChild variant="ghost" size="sm">
-              <Link
-                href={`/concursos/${examSlug}/documento/${doc.slug}`}
-                aria-label={`Ver conteúdo de ${doc.title}`}
-              >
-                <EyeIcon />
-                Ver
-              </Link>
-            </Button>
-          ) : undefined,
-      })}
-    />
+    <div className="flex flex-col gap-2">
+      {documents.map((doc) => (
+        <DocumentLink key={doc.url} doc={doc} examSlug={examSlug} />
+      ))}
+    </div>
   )
 }
 
@@ -89,16 +95,20 @@ export default function Documents({ exam, examSlug }: DocumentsProps) {
 
   return (
     <section aria-labelledby="documents-heading">
-      <Typography variant="title" id="documents-heading" className="mb-3">
+      <h2 id="documents-heading" className="text-foreground mb-4 text-lg font-semibold">
         Arquivos e links
-      </Typography>
+      </h2>
       {orderedTypes.length <= 1 ? (
         <DocumentList documents={exam.documents} examSlug={examSlug} />
       ) : (
         <Tabs defaultValue={orderedTypes[0]} className="gap-3">
-          <TabsList variant="line">
+          <TabsList className="h-auto justify-start gap-1">
             {orderedTypes.map((type) => (
-              <TabsTrigger key={type} value={type}>
+              <TabsTrigger
+                key={type}
+                value={type}
+                className="text-muted-foreground data-[state=active]:text-foreground px-3 py-1.5"
+              >
                 {TYPE_LABELS[type]}
               </TabsTrigger>
             ))}

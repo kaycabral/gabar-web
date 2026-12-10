@@ -1,8 +1,5 @@
 'use client'
 
-import { cn } from '@/lib/utils'
-import { EmptyState, SITE_CONTAINER } from '@cbrl/design'
-import { TriangleAlert } from 'lucide-react'
 import { Suspense } from 'react'
 import BackLink from './_components/BackLink'
 
@@ -13,21 +10,26 @@ interface ErrorProps {
 
 export default function ExamDetailError({ reset }: ErrorProps) {
   return (
-    <div className={cn(SITE_CONTAINER, 'flex flex-1 flex-col pt-4 pb-16 sm:pt-8')}>
-      <nav aria-label="Navegação de volta">
-        <Suspense>
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+      <nav aria-label="Navegação de volta" className="mb-6">
+        <Suspense
+          fallback={<span className="text-muted-foreground text-sm">← Voltar à listagem</span>}
+        >
           <BackLink />
         </Suspense>
       </nav>
-      <h1 className="sr-only">Erro ao carregar concurso</h1>
-      <EmptyState
-        icon={<TriangleAlert />}
-        title="Erro ao carregar concurso"
-        description="Ocorreu um erro inesperado. Tente novamente."
-        action={{ label: 'Tentar novamente', onClick: reset }}
-        actionPlacement="inline"
-        className="flex-1 justify-center"
-      />
-    </div>
+      <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
+        <h2 className="text-xl font-semibold">Erro ao carregar concurso</h2>
+        <p className="text-muted-foreground text-sm">
+          Ocorreu um erro inesperado. Tente novamente.
+        </p>
+        <button
+          onClick={reset}
+          className="text-muted-foreground hover:text-foreground text-sm underline"
+        >
+          Tentar novamente
+        </button>
+      </div>
+    </main>
   )
 }

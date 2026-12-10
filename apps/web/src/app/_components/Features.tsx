@@ -80,7 +80,7 @@ export function Features() {
       <SectionHeader label="Funcionalidades" meta="Sete ferramentas · um lugar" />
 
       <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-        <h2 className="text-display-lg text-foreground max-w-4xl">
+        <h2 className="text-display text-foreground max-w-4xl">
           Tudo que você precisa. Nada além.
         </h2>
         <p className="text-muted-foreground max-w-sm pb-3 text-[1.0625rem] leading-relaxed">
