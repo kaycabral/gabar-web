@@ -39,14 +39,17 @@ function Slider({
         data-slot="slider-track"
         className="bg-muted relative h-1 w-full grow overflow-hidden rounded-full"
       >
-        <SliderPrimitive.Range data-slot="slider-range" className="bg-primary absolute h-full" />
+        <SliderPrimitive.Range
+          data-slot="slider-range"
+          className="bg-interactive absolute h-full"
+        />
       </SliderPrimitive.Track>
       {Array.from({ length: _values.length }, (_, index) => (
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={index}
           aria-label={THUMB_LABELS_DEFAULT[index] ?? `Valor ${index + 1}`}
-          className="border-ring ring-ring/50 block size-3 shrink-0 rounded-full border bg-white transition-[color,box-shadow] select-none hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 disabled:pointer-events-none disabled:opacity-50"
+          className="border-interactive ring-ring/50 block size-4 shrink-0 rounded-full border bg-white shadow-sm transition-[color,box-shadow] select-none hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 disabled:pointer-events-none disabled:opacity-50"
         />
       ))}
     </SliderPrimitive.Root>

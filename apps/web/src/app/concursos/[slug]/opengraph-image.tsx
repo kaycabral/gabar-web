@@ -6,7 +6,7 @@ export const alt = 'Concurso no Gabar'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-// Gabar's brand accent (globals.css --accent-brand, light theme); not part of the shared tokens.
+// Gabar's brand accent (globals.css --brand, light theme); not part of the shared tokens.
 const BRAND_ACCENT = '#e5a33c'
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

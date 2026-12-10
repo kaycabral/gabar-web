@@ -1,8 +1,16 @@
-import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Eyebrow } from '@/components/Eyebrow'
-import { PageTitle } from '@/components/PageTitle'
 import type { CategoriesStats } from '@/lib/exams-api'
-import { cn } from '@/lib/utils'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  StatCard,
+  Typography,
+} from '@cbrl/design'
+import Link from 'next/link'
 import { SyncIndicator } from './SyncIndicator'
 
 interface CategoriesHeroProps {
@@ -18,99 +26,53 @@ function formatVacancies(value: number): string {
   return value.toLocaleString('pt-BR')
 }
 
-interface StatCellProps {
-  label: string
-  value: string
-  hint: string
-  accent?: boolean
-  className?: string
-}
-
-function StatCell({ label, value, hint, accent = false, className }: StatCellProps) {
-  return (
-    <div
-      className={cn(
-        'flex flex-1 flex-col gap-2 px-6 py-8 sm:px-8 sm:py-9',
-        accent ? 'bg-accent-brand text-accent-brand-foreground' : '',
-        className,
-      )}
-    >
-      <span
-        className={cn(
-          'font-mono text-[11px] tracking-[0.14em] uppercase',
-          accent ? 'text-accent-brand-foreground/65' : 'text-background/55',
-        )}
-      >
-        {label}
-      </span>
-      <span
-        className={cn(
-          'font-display text-[clamp(2rem,4vw,2.75rem)] leading-none font-bold tracking-[-0.025em]',
-          accent ? 'text-accent-brand-foreground' : 'text-background',
-        )}
-      >
-        {value}
-      </span>
-      <span
-        className={cn(
-          'text-[13px] leading-snug',
-          accent ? 'text-accent-brand-foreground/75' : 'text-background/55',
-        )}
-      >
-        {hint}
-      </span>
-    </div>
-  )
-}
-
 export function CategoriesHero({ stats, boardsCount }: CategoriesHeroProps) {
   return (
-    <header className="flex flex-col">
-      <div className="pt-2 pb-4 sm:pb-6">
-        <Breadcrumbs
-          items={[{ label: 'Concursos', href: '/concursos' }, { label: 'Categorias' }]}
-        />
-      </div>
+    <header className="flex flex-col gap-6">
+      <Breadcrumb aria-label="Navegação">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/concursos">Concursos</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Categorias</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
-      <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between sm:gap-12">
-        <div className="flex max-w-[640px] flex-col gap-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-12">
+        <div className="flex max-w-2xl flex-col gap-3">
           <Eyebrow>Explore o catálogo</Eyebrow>
-          <PageTitle>Categorias.</PageTitle>
-          <p className="text-muted-foreground max-w-[520px] text-base leading-relaxed sm:text-[17px]">
+          <Typography variant="hero">Categorias</Typography>
+          <p className="text-muted-foreground text-body text-pretty">
             Concursos organizados por região do Brasil e por banca examinadora. Comece pelo recorte
-            que faz mais sentido para você — e encontre o certame certo sem se perder em filtros.
+            que faz mais sentido para você.
           </p>
         </div>
-
         <SyncIndicator lastSyncAt={stats.lastSyncAt} />
       </div>
 
-      <dl className="bg-foreground mt-12 grid grid-cols-2 overflow-hidden rounded-2xl sm:mt-14 lg:grid-cols-4">
-        <StatCell
-          label="Regiões"
-          value="5"
-          hint="Norte ao Sul"
-          className="border-background/10 border-r border-b lg:border-b-0"
-        />
-        <StatCell
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatCard label="Regiões" value="5" hint="Norte ao Sul" />
+        <StatCard
           label="Bancas"
-          value={boardsCount.toString()}
+          value={boardsCount.toLocaleString('pt-BR')}
           hint="Principais e regionais"
-          className="border-background/10 border-b lg:border-r lg:border-b-0"
         />
-        <StatCell
+        <StatCard
           label="Concursos"
           value={stats.activeExams.toLocaleString('pt-BR')}
           hint="Abertos ou em breve"
-          className="border-background/10 border-r lg:border-r"
         />
-        <StatCell
+        <StatCard
           label="Vagas totais"
           value={formatVacancies(stats.totalVacancies)}
           hint="Editais publicados"
-          accent
         />
-      </dl>
+      </div>
     </header>
   )
 }

@@ -1,6 +1,7 @@
 import { PageSection } from '@/components/PageSection'
-import { PillButton } from '@/components/PillButton'
 import { SectionHeader } from '@/components/SectionHeader'
+import { Button } from '@cbrl/design'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 const matches = [
@@ -12,7 +13,7 @@ const matches = [
 ]
 
 const barColor = {
-  high: 'bg-accent-brand',
+  high: 'bg-brand',
   mid: 'bg-[#C49340]',
   low: 'bg-[#A87B30]',
 } as const
@@ -24,19 +25,22 @@ export function MatchHighlight() {
 
       <div className="flex flex-col gap-16 lg:flex-row lg:items-start lg:gap-24">
         <div className="flex flex-1 flex-col gap-10">
-          <h2 className="text-display text-foreground max-w-xl">
+          <h2 className="text-display-lg text-foreground max-w-xl">
             Não sabe em qual concurso apostar?
           </h2>
           <p className="text-foreground max-w-lg text-[1.25rem] leading-relaxed tracking-[-0.01em]">
             A IA lê seu perfil e devolve uma lista ordenada com os concursos onde você tem maior
             chance real de aprovação. Sem achismo.
           </p>
-          <PillButton asChild className="w-fit">
-            <Link href="/concursos">Explorar concursos</Link>
-          </PillButton>
+          <Button asChild size="lg" className="w-fit">
+            <Link href="/concursos">
+              Explorar concursos
+              <ArrowRight data-icon="inline-end" />
+            </Link>
+          </Button>
         </div>
 
-        <aside className="bg-background text-foreground w-full max-w-md flex-shrink-0 rounded-lg p-8 shadow-[var(--lift-md)] lg:w-[30rem]">
+        <aside className="bg-card text-card-foreground w-full max-w-md flex-shrink-0 rounded-lg p-8 shadow-md lg:w-[30rem]">
           <div className="border-border flex items-center justify-between border-b pb-5">
             <span className="text-meta text-muted-foreground">Seu match</span>
             <span className="text-meta text-muted-foreground">Atualizado agora</span>

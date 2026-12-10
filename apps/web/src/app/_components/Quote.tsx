@@ -9,7 +9,7 @@ export function Quote() {
       <figure className="flex flex-col gap-8 md:flex-row md:items-start md:gap-8">
         <span
           aria-hidden
-          className="text-accent-brand font-display flex-shrink-0 text-[10rem] leading-[0.75] font-extrabold tracking-[-0.05em] md:text-[15rem]"
+          className="text-brand font-display flex-shrink-0 text-[10rem] leading-[0.75] font-extrabold tracking-[-0.05em] md:text-[15rem]"
         >
           “
         </span>
