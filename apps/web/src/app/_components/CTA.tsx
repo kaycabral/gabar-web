@@ -1,6 +1,7 @@
 import { PageSection } from '@/components/PageSection'
-import { PillButton } from '@/components/PillButton'
 import { SectionHeader } from '@/components/SectionHeader'
+import { Button } from '@cbrl/design'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 export function CTA() {
@@ -27,9 +28,12 @@ export function CTA() {
         </p>
 
         <div className="flex flex-col items-start gap-3 lg:items-end">
-          <PillButton asChild variant="accent" size="lg">
-            <Link href="/concursos">Ver concursos</Link>
-          </PillButton>
+          <Button asChild variant="secondary" size="lg">
+            <Link href="/concursos">
+              Ver concursos
+              <ArrowRight data-icon="inline-end" />
+            </Link>
+          </Button>
         </div>
       </div>
     </PageSection>

@@ -27,7 +27,7 @@ export function Comparison() {
       <SectionHeader label="Comparativo" meta="Gabar vs. alternativas" />
 
       <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-        <h2 className="text-display text-foreground max-w-4xl">
+        <h2 className="text-display-lg text-foreground max-w-4xl">
           Tudo que os outros têm. E o que só o Gabar oferece.
         </h2>
         <p className="text-muted-foreground max-w-xs pb-2 text-[1.0625rem] leading-relaxed">
@@ -35,7 +35,7 @@ export function Comparison() {
         </p>
       </div>
 
-      <div className="-mx-6 mt-24 overflow-x-auto px-6 sm:-mx-10 sm:px-10 lg:-mx-14 lg:px-14">
+      <div className="-mx-6 mt-24 overflow-x-auto px-6 md:mx-0 md:px-0">
         <div className="border-foreground min-w-[640px] border-t md:min-w-0">
           <div className="border-foreground grid grid-cols-[minmax(14rem,2fr)_1fr_1fr_1fr_1fr] items-center gap-4 border-b py-5">
             <span className="text-eyebrow text-foreground">Funcionalidade</span>
@@ -44,7 +44,7 @@ export function Comparison() {
                 {col}
               </span>
             ))}
-            <span className="bg-background text-eyebrow text-accent-brand sticky right-0 -mr-6 block py-1 pr-6 text-right sm:-mr-10 sm:pr-10 md:static md:m-0 md:p-0 md:text-center lg:-mr-14 lg:pr-14">
+            <span className="bg-background text-eyebrow text-brand sticky right-0 -mr-6 block py-1 pr-6 text-right md:static md:m-0 md:p-0 md:text-center">
               Gabar
             </span>
           </div>
@@ -73,11 +73,11 @@ export function Comparison() {
                   {cell ? '✓' : '—'}
                 </span>
               ))}
-              <span className="bg-background sticky right-0 -mr-6 block pr-6 text-right sm:-mr-10 sm:pr-10 md:static md:m-0 md:p-0 md:text-center lg:-mr-14 lg:pr-14">
+              <span className="bg-background sticky right-0 -mr-6 block pr-6 text-right md:static md:m-0 md:p-0 md:text-center">
                 {row.gabar === 'available' ? (
-                  <span className="text-accent-brand font-display text-[1.25rem] font-bold">✓</span>
+                  <span className="text-brand font-display text-[1.25rem] font-bold">✓</span>
                 ) : (
-                  <span className="text-eyebrow text-accent-brand/70">Em breve</span>
+                  <span className="text-eyebrow text-brand/70">Em breve</span>
                 )}
               </span>
             </div>

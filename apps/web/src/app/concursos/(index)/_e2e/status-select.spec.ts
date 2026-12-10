@@ -1,20 +1,22 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('Status Filter', () => {
-  test('status segmented control has Aberto, Em breve and Encerrado', async ({ page }) => {
+  test('status select has Aberto, Em breve and Encerrado', async ({ page }) => {
     await page.goto('/concursos')
     await page.getByRole('button', { name: /^filtros/i }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
 
-    await expect(page.getByRole('button', { name: 'Aberto' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Em breve' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Encerrado' })).toBeVisible()
+    await page.getByRole('combobox', { name: /^status$/i }).click()
+    await expect(page.getByRole('option', { name: 'Aberto' })).toBeVisible()
+    await expect(page.getByRole('option', { name: 'Em breve' })).toBeVisible()
+    await expect(page.getByRole('option', { name: 'Encerrado' })).toBeVisible()
   })
 
   test('selecting Aberto filters to only open exams', async ({ page }) => {
     await page.goto('/concursos')
     await page.getByRole('button', { name: /^filtros/i }).click()
-    await page.getByRole('button', { name: 'Aberto' }).click()
+    await page.getByRole('combobox', { name: /^status$/i }).click()
+    await page.getByRole('option', { name: 'Aberto' }).click()
     await page.getByRole('button', { name: /^aplicar/i }).click()
 
     await page.waitForURL(/status=open/)
@@ -40,7 +42,8 @@ test.describe('Status Filter', () => {
     const totalCount = await page.locator('article').count()
 
     await page.getByRole('button', { name: /^filtros/i }).click()
-    await page.getByRole('button', { name: 'Em breve' }).click()
+    await page.getByRole('combobox', { name: /^status$/i }).click()
+    await page.getByRole('option', { name: 'Em breve' }).click()
     await page.getByRole('button', { name: /^aplicar/i }).click()
 
     await page.waitForURL(/status=upcoming/)

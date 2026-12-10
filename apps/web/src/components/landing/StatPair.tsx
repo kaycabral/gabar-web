@@ -14,7 +14,7 @@ export function StatPair({ value, label, accent = false, className }: StatPairPr
       <dd
         className={cn(
           'font-display text-[2.5rem] leading-none font-extrabold tracking-[-0.035em] md:text-[3.5rem]',
-          accent ? 'text-accent-brand' : 'text-foreground',
+          accent ? 'text-brand' : 'text-foreground',
         )}
       >
         {value}

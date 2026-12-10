@@ -7,7 +7,15 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 import { formatSalary } from '@/lib/salary'
-import { Badge, Button, Card, CardContent, Input, Pagination } from '@cbrl/design'
+import {
+  Badge,
+  Card,
+  CardContent,
+  EmptyState,
+  Pagination,
+  SearchInput,
+  Typography,
+} from '@cbrl/design'
 import type { Exam } from '@gabar/shared'
 import { useState } from 'react'
 
@@ -44,18 +52,18 @@ export default function Positions({ exam }: PositionsProps) {
 
   return (
     <section aria-labelledby="positions-heading">
-      <h2 id="positions-heading" className="text-foreground mb-4 text-lg font-semibold">
+      <Typography variant="title" id="positions-heading" className="mb-3">
         Cargos
-      </h2>
+      </Typography>
       <Card>
         <CardContent>
-          <Input
-            type="search"
+          <SearchInput
             placeholder="Buscar cargo..."
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
-            className="mb-4 text-sm sm:w-1/2"
+            onClear={() => handleSearch('')}
             aria-label="Buscar cargo"
+            containerClassName="mb-2 sm:max-w-xs"
           />
 
           {slice.length > 0 ? (
@@ -130,14 +138,14 @@ export default function Positions({ exam }: PositionsProps) {
               })}
             </Accordion>
           ) : (
-            <div className="flex flex-col items-center gap-3 py-8 text-center">
-              <p className="text-muted-foreground text-sm">Nenhum cargo encontrado.</p>
-              {query && (
-                <Button variant="outline" size="sm" onClick={() => handleSearch('')}>
-                  Limpar busca
-                </Button>
-              )}
-            </div>
+            <EmptyState
+              title="Nenhum cargo encontrado."
+              action={
+                query ? { label: 'Limpar busca', onClick: () => handleSearch('') } : undefined
+              }
+              actionPlacement="inline"
+              className="py-10"
+            />
           )}
 
           {totalPages > 1 && (
