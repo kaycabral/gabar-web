@@ -35,9 +35,10 @@ describe('FilterDrawer', () => {
     expect(screen.getByRole('heading', { name: 'Filtros' })).toBeInTheDocument()
   })
 
-  it('renders the status select', () => {
+  it('renders status as segmented buttons', () => {
     render(<FilterDrawer {...defaultProps} />)
-    expect(screen.getByLabelText(/^status$/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Aberto' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Em breve' })).toBeInTheDocument()
   })
 
   it('renders salary range label', () => {
@@ -60,18 +61,21 @@ describe('FilterDrawer', () => {
     expect(screen.getByRole('button', { name: /Aplicar · 128/ })).toBeInTheDocument()
   })
 
-  it('commits the draft to onFiltersChange when Aplicar is clicked', () => {
+  it('commits draft to onFiltersChange when Aplicar is clicked', () => {
     const onFiltersChange = vi.fn()
     const onOpenChange = vi.fn()
     render(
       <FilterDrawer
         {...defaultProps}
-        filters={{ ...defaultFilters, status: 'open' }}
         onFiltersChange={onFiltersChange}
         onOpenChange={onOpenChange}
       />,
     )
 
+    // Click a status chip to create a draft change
+    fireEvent.click(screen.getByRole('button', { name: 'Aberto' }))
+
+    // Then Aplicar commits
     fireEvent.click(screen.getByRole('button', { name: /Aplicar/ }))
     expect(onFiltersChange).toHaveBeenCalledWith(expect.objectContaining({ status: 'open' }))
     expect(onOpenChange).toHaveBeenCalledWith(false)

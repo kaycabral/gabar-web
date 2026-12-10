@@ -1,6 +1,6 @@
+import { PageShell } from '@/components/PageShell'
 import type { CategoriesStats } from '@/lib/exams-api'
-import { cn } from '@/lib/utils'
-import { SITE_CONTAINER } from '@cbrl/design'
+import { Container } from '@cbrl/design'
 import type { BrazilianRegion, Exam } from '@gabar/shared'
 import { AlertsCTA } from './AlertsCTA'
 import BoardTabs from './BoardTabs'
@@ -25,11 +25,23 @@ export default function CategoriesShell({
   stats,
 }: CategoriesShellProps) {
   return (
-    <div className={cn(SITE_CONTAINER, 'flex flex-col gap-16 pt-6 pb-16 sm:gap-20 sm:pt-10')}>
-      <CategoriesHero stats={stats} boardsCount={boards.length} />
-      <RegionTabs examsByRegion={examsByRegion} totalsByRegion={totalsByRegion} />
-      <BoardTabs examsByBoard={examsByBoard} boards={boards} totalsByBoard={totalsByBoard} />
-      <AlertsCTA />
-    </div>
+    <PageShell>
+      <Container size="lg" gutter="md" className="pt-4 pb-6 sm:pt-10 sm:pb-8 md:pt-12">
+        <CategoriesHero stats={stats} boardsCount={boards.length} />
+      </Container>
+
+      <Container
+        size="lg"
+        gutter="md"
+        className="flex flex-col gap-20 py-12 sm:gap-24 sm:py-16 lg:gap-28 lg:py-20"
+      >
+        <RegionTabs examsByRegion={examsByRegion} totalsByRegion={totalsByRegion} />
+        <BoardTabs examsByBoard={examsByBoard} boards={boards} totalsByBoard={totalsByBoard} />
+      </Container>
+
+      <Container size="lg" gutter="md" className="pb-20 sm:pb-24 lg:pb-28">
+        <AlertsCTA />
+      </Container>
+    </PageShell>
   )
 }

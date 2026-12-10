@@ -1,11 +1,10 @@
 import { render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import { Nav } from './Nav'
 
-const pathname = vi.hoisted(() => ({ current: '/' }))
-
 vi.mock('next/navigation', () => ({
-  usePathname: () => pathname.current,
+  usePathname: vi.fn(() => '/'),
 }))
 
 vi.mock('next/link', () => ({
@@ -22,22 +21,39 @@ vi.mock('next/link', () => ({
 }))
 
 describe('Nav', () => {
-  beforeEach(() => {
-    pathname.current = '/'
-  })
-
-  it('renderiza a marca e a etiqueta beta', () => {
+  it('renderiza o nome da marca e marca beta', () => {
     render(<Nav />)
     expect(screen.getByText('gabar')).toBeInTheDocument()
     expect(screen.getByText('Beta')).toBeInTheDocument()
   })
 
-  it('marca aponta para a raiz', () => {
+  it('logo aponta para a raiz', () => {
     render(<Nav />)
-    expect(screen.getByRole('link', { name: /página inicial/i })).toHaveAttribute('href', '/')
+    const logo = screen.getByRole('link', { name: /página inicial/i })
+    expect(logo).toHaveAttribute('href', '/')
   })
 
-  it('na landing, renderiza os links de seção', () => {
+  describe('minimal', () => {
+    it('logo aponta para /concursos/categorias', () => {
+      render(<Nav minimal />)
+      expect(screen.getByRole('link', { name: /categorias/i })).toHaveAttribute(
+        'href',
+        '/concursos/categorias',
+      )
+    })
+
+    it('não renderiza botão hambúrguer', () => {
+      render(<Nav minimal />)
+      expect(screen.queryByRole('button', { name: /menu/i })).not.toBeInTheDocument()
+    })
+
+    it('não renderiza links de navegação', () => {
+      render(<Nav minimal />)
+      expect(screen.queryByRole('link', { name: 'Produto' })).not.toBeInTheDocument()
+    })
+  })
+
+  it('renderiza os links de seção', () => {
     render(<Nav />)
     expect(screen.getByRole('link', { name: 'Produto' })).toHaveAttribute('href', '#produto')
     expect(screen.getByRole('link', { name: 'Método' })).toHaveAttribute('href', '#metodo')
@@ -48,27 +64,26 @@ describe('Nav', () => {
     expect(screen.getByRole('link', { name: 'História' })).toHaveAttribute('href', '#historia')
   })
 
-  it('na landing, o CTA leva para /concursos', () => {
+  it('renderiza o CTA "Concursos" apontando para /concursos/categorias', () => {
     render(<Nav />)
-    expect(screen.getByRole('link', { name: 'Explorar concursos' })).toHaveAttribute(
-      'href',
-      '/concursos',
-    )
+    const ctas = screen.getAllByRole('link', { name: 'Concursos' })
+    expect(ctas.length).toBeGreaterThan(0)
+    expect(ctas[ctas.length - 1]).toHaveAttribute('href', '/concursos/categorias')
   })
 
-  it('fora da landing, mostra Concursos e Categorias no lugar das seções', () => {
-    pathname.current = '/concursos'
+  it('botão de menu mobile começa fechado', () => {
     render(<Nav />)
-    expect(screen.queryByRole('link', { name: 'Produto' })).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Concursos' })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByRole('link', { name: 'Categorias' })).toHaveAttribute(
-      'href',
-      '/concursos/categorias',
-    )
+    expect(screen.getByRole('button', { name: 'Abrir menu' })).toBeInTheDocument()
   })
 
-  it('tem o menu de navegação para telas pequenas', () => {
+  it('abre e fecha o menu mobile', async () => {
     render(<Nav />)
+    await userEvent.click(screen.getByRole('button', { name: 'Abrir menu' }))
+    expect(screen.getByRole('button', { name: 'Fechar menu' })).toBeInTheDocument()
+    const links = screen.getAllByRole('link', { name: 'História' })
+    const lastLink = links[links.length - 1]
+    if (!lastLink) throw new Error('expected at least one link')
+    await userEvent.click(lastLink)
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toBeInTheDocument()
   })
 })

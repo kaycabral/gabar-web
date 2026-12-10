@@ -23,13 +23,13 @@ export function Eyebrow<T extends ElementType = 'p'>({
   return (
     <Tag
       className={cn(
-        'text-eyebrow text-muted-foreground inline-flex items-center gap-2.5',
+        'text-accent-brand inline-flex items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.14em] uppercase sm:text-[11px]',
         className,
       )}
       {...rest}
     >
       {index && <span className="tabular-nums">{index}</span>}
-      <span aria-hidden className="bg-brand inline-block h-0.5 w-6 shrink-0 rounded-full" />
+      <span aria-hidden className="bg-accent-brand inline-block h-px w-5 shrink-0 sm:w-6" />
       <span>{children}</span>
     </Tag>
   )

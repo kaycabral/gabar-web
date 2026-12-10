@@ -1,7 +1,7 @@
 'use client'
 
-import { cn } from '@/lib/utils'
-import { SITE_CONTAINER } from '@cbrl/design'
+import { PageShell } from '@/components/PageShell'
+import { Container } from '@cbrl/design'
 import type { Exam } from '@gabar/shared'
 import { useSearchParams } from 'next/navigation'
 import { useFilters } from '../_hooks/useFilters'
@@ -51,7 +51,7 @@ export default function ExamsShell({
   } = useFilters(exams, salaryMax)
 
   return (
-    <div className={cn(SITE_CONTAINER, 'flex flex-1 flex-col gap-6 pt-6 pb-16 sm:pt-10')}>
+    <PageShell>
       <Hero
         search={filters.search}
         onSearchChange={(value) => setFilters((prev) => ({ ...prev, search: value }))}
@@ -70,12 +70,14 @@ export default function ExamsShell({
         onSortChange={(sort) => setFilters((prev) => ({ ...prev, sort }))}
       />
 
-      <List
-        exams={filteredExams}
-        listingSearch={listingSearch}
-        showReset={hasActiveFilters}
-        onReset={handleReset}
-      />
+      <Container size="lg" gutter="md" className="flex-1 pt-5 pb-4 sm:pt-10">
+        <List
+          exams={filteredExams}
+          listingSearch={listingSearch}
+          showReset={hasActiveFilters}
+          onReset={handleReset}
+        />
+      </Container>
 
       <Pagination
         page={page}
@@ -95,6 +97,6 @@ export default function ExamsShell({
         salaryMax={salaryMax}
         resultCount={total}
       />
-    </div>
+    </PageShell>
   )
 }

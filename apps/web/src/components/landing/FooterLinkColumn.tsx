@@ -30,11 +30,11 @@ interface FooterLinkColumnProps {
   links: FooterLink[]
 }
 
-const linkClass = 'text-foreground hover:text-muted-foreground text-ui transition-colors'
+const linkClass = 'text-foreground hover:text-muted-foreground text-[0.875rem] transition-colors'
 
 export function FooterLinkColumn({ title, links }: FooterLinkColumnProps) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <h3 className="text-meta text-muted-foreground">{title}</h3>
       <ul className="flex flex-col gap-3">
         {links.map((link) => {

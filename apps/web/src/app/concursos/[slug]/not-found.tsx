@@ -1,27 +1,25 @@
-import { cn } from '@/lib/utils'
-import { EmptyState, SITE_CONTAINER } from '@cbrl/design'
-import { SearchX } from 'lucide-react'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import BackLink from './_components/BackLink'
 
 export default function ExamNotFound() {
   return (
-    <div className={cn(SITE_CONTAINER, 'flex flex-1 flex-col pt-4 pb-16 sm:pt-8')}>
-      <nav aria-label="Navegação de volta">
-        <Suspense>
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
+      <nav aria-label="Navegação de volta" className="mb-6">
+        <Suspense fallback={<span className="text-muted-foreground text-sm">‹ Voltar</span>}>
           <BackLink />
         </Suspense>
       </nav>
-      <h1 className="sr-only">Concurso não encontrado</h1>
-      <EmptyState
-        icon={<SearchX />}
-        title="Concurso não encontrado"
-        description="Este concurso não existe ou foi removido."
-        actionSlot={<Link href="/concursos">Ver todos os concursos</Link>}
-        actionPlacement="inline"
-        className="flex-1 justify-center"
-      />
-    </div>
+      <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
+        <h2 className="text-xl font-semibold">Concurso não encontrado</h2>
+        <p className="text-muted-foreground text-sm">Este concurso não existe ou foi removido.</p>
+        <Link
+          href="/concursos"
+          className="text-muted-foreground hover:text-foreground text-sm underline"
+        >
+          Ver todos os concursos
+        </Link>
+      </div>
+    </main>
   )
 }

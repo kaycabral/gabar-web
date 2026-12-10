@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { Eyebrow } from './Eyebrow'
 
 describe('Eyebrow', () => {
-  it('renders the label with the brand bar', () => {
+  it('renders the label in accent color with the orange bar', () => {
     const { container } = render(<Eyebrow>Explorar · Concursos</Eyebrow>)
     const el = screen.getByText('Explorar · Concursos')
-    expect(el.closest('p')).toHaveClass('text-eyebrow')
+    expect(el.closest('p')).toHaveClass('text-accent-brand')
     expect(container.querySelector('span[aria-hidden]')).not.toBeNull()
   })
 
@@ -24,6 +24,6 @@ describe('Eyebrow', () => {
   it('respects the `as` prop for the root tag', () => {
     render(<Eyebrow as="span">Inline</Eyebrow>)
     const el = screen.getByText('Inline')
-    expect(el.closest('span[class*="text-eyebrow"]')).not.toBeNull()
+    expect(el.closest('span[class*="text-accent-brand"]')).not.toBeNull()
   })
 })

@@ -1,8 +1,6 @@
+import { PillButton } from '@/components/PillButton'
 import { StatPair } from '@/components/landing/StatPair'
 import type { LandingStats } from '@/lib/exams-api'
-import { cn } from '@/lib/utils'
-import { Button, SITE_CONTAINER } from '@cbrl/design'
-import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 interface HeroProps {
@@ -18,7 +16,7 @@ export function Hero({ stats }: HeroProps) {
   ]
 
   return (
-    <section className={cn(SITE_CONTAINER, 'relative pt-16 pb-16 lg:pt-24')}>
+    <section className="bg-background text-foreground relative w-full px-6 pt-28 pb-16 sm:px-10 lg:px-14 lg:pt-32">
       <div className="flex flex-col items-stretch gap-14 lg:flex-row lg:items-start lg:justify-between lg:gap-20">
         <h1 className="text-display-xl text-foreground flex-1">
           Passar
@@ -34,12 +32,9 @@ export function Hero({ stats }: HeroProps) {
           </p>
 
           <div className="flex flex-col gap-2.5">
-            <Button asChild size="lg" className="w-fit">
-              <Link href="/concursos">
-                Explorar concursos
-                <ArrowRight data-icon="inline-end" />
-              </Link>
-            </Button>
+            <PillButton asChild>
+              <Link href="/concursos">Explorar concursos</Link>
+            </PillButton>
           </div>
         </aside>
       </div>

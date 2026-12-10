@@ -20,8 +20,7 @@ test.describe('Filter Drawer', () => {
     await page.getByRole('button', { name: /^filtros/i }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
 
-    await page.getByRole('combobox', { name: /^status$/i }).click()
-    await page.getByRole('option', { name: 'Encerrado' }).click()
+    await page.getByRole('button', { name: 'Encerrado' }).click()
     await page.getByRole('button', { name: /^aplicar/i }).click()
 
     await expect(page.getByRole('dialog')).toBeHidden()
@@ -33,6 +32,7 @@ test.describe('Filter Drawer', () => {
     await page.getByRole('button', { name: /^filtros/i }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
 
-    await expect(page.getByRole('combobox', { name: /^status$/i })).toHaveText('Encerrado')
+    const encerradoBtn = page.getByRole('button', { name: 'Encerrado' })
+    await expect(encerradoBtn).toHaveAttribute('aria-pressed', 'true')
   })
 })

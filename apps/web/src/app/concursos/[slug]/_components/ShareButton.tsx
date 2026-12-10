@@ -9,13 +9,12 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
   WhatsappIcon,
 } from '@cbrl/design'
 import { Check, Copy, Share2 } from 'lucide-react'
 import { useState } from 'react'
+
+import { DialogCloseButton } from '@/components/DialogCloseButton'
 
 function TelegramIcon({ className }: { className?: string }) {
   return (
@@ -115,12 +114,16 @@ export default function ShareButton({ examName }: ShareButtonProps) {
           <span className="sr-only sm:not-sr-only">Compartilhar</span>
         </Button>
       </DialogTrigger>
-      <DialogContent closeLabel="Fechar" className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Compartilhar</DialogTitle>
+      <DialogContent
+        showCloseButton={false}
+        className="gap-6 border p-6 text-base shadow-lg ring-0 sm:max-w-md sm:rounded-2xl"
+      >
+        <DialogCloseButton />
+        <DialogHeader className="gap-1.5">
+          <DialogTitle className="font-sans font-semibold tracking-tight">Compartilhar</DialogTitle>
           <DialogDescription>Compartilhe este concurso com outras pessoas.</DialogDescription>
         </DialogHeader>
-        <div className="grid grid-cols-5 gap-1">
+        <div className="flex justify-center gap-4">
           {buildSocialLinks(url, `Veja este concurso: ${examName} no Gabar`).map((social) => (
             <a
               key={social.name}
@@ -128,28 +131,27 @@ export default function ShareButton({ examName }: ShareButtonProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Compartilhar no ${social.name}`}
-              className="group text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex flex-col items-center gap-1.5 rounded-md transition-colors outline-none focus-visible:ring-[3px]"
+              className="text-muted-foreground hover:text-foreground flex flex-col items-center gap-1.5 transition-colors"
             >
-              <span className="border-border group-hover:bg-muted flex size-10 items-center justify-center rounded-full border transition-colors">
-                <social.icon className="size-4" />
+              <span className="hover:bg-accent flex h-10 w-10 items-center justify-center rounded-full border">
+                <social.icon className="h-4 w-4" />
               </span>
-              <span className="text-xs">{social.name}</span>
+              <span className="text-[0.7rem]">{social.name}</span>
             </a>
           ))}
         </div>
-        <InputGroup>
-          <InputGroupInput readOnly value={url} aria-label="Link do concurso" />
-          <InputGroupAddon align="inline-end">
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              onClick={handleCopyLink}
-              aria-label={copied ? 'Link copiado' : 'Copiar link'}
-            >
-              {copied ? <Check /> : <Copy />}
-            </Button>
-          </InputGroupAddon>
-        </InputGroup>
+        <div className="flex min-w-0 items-center gap-2 overflow-hidden rounded-lg border py-2 pr-2 pl-3">
+          <span className="text-muted-foreground min-w-0 flex-1 truncate text-sm">{url}</span>
+          <Button
+            variant="outline"
+            size="icon"
+            className="h-8 w-8 shrink-0"
+            onClick={handleCopyLink}
+            aria-label="Copiar link"
+          >
+            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   )

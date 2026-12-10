@@ -7,15 +7,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 import { formatSalary } from '@/lib/salary'
-import {
-  Badge,
-  Card,
-  CardContent,
-  EmptyState,
-  Pagination,
-  SearchInput,
-  Typography,
-} from '@cbrl/design'
+import { Badge, Button, Card, CardContent, Input, Pagination } from '@cbrl/design'
 import type { Exam } from '@gabar/shared'
 import { useState } from 'react'
 
@@ -52,18 +44,18 @@ export default function Positions({ exam }: PositionsProps) {
 
   return (
     <section aria-labelledby="positions-heading">
-      <Typography variant="title" id="positions-heading" className="mb-3">
+      <h2 id="positions-heading" className="text-foreground mb-4 text-lg font-semibold">
         Cargos
-      </Typography>
+      </h2>
       <Card>
         <CardContent>
-          <SearchInput
+          <Input
+            type="search"
             placeholder="Buscar cargo..."
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
-            onClear={() => handleSearch('')}
+            className="mb-4 text-sm sm:w-1/2"
             aria-label="Buscar cargo"
-            containerClassName="mb-2 sm:max-w-xs"
           />
 
           {slice.length > 0 ? (
@@ -138,14 +130,14 @@ export default function Positions({ exam }: PositionsProps) {
               })}
             </Accordion>
           ) : (
-            <EmptyState
-              title="Nenhum cargo encontrado."
-              action={
-                query ? { label: 'Limpar busca', onClick: () => handleSearch('') } : undefined
-              }
-              actionPlacement="inline"
-              className="py-10"
-            />
+            <div className="flex flex-col items-center gap-3 py-8 text-center">
+              <p className="text-muted-foreground text-sm">Nenhum cargo encontrado.</p>
+              {query && (
+                <Button variant="outline" size="sm" onClick={() => handleSearch('')}>
+                  Limpar busca
+                </Button>
+              )}
+            </div>
           )}
 
           {totalPages > 1 && (

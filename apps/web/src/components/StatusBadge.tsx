@@ -1,25 +1,19 @@
 import { STATUS_LABELS } from '@/lib/constants'
-import { Badge, StatusDot } from '@cbrl/design'
+import { Badge } from '@cbrl/design'
 import type { ExamStatus } from '@gabar/shared'
 
-// Exam status on the DS semantic tones: open = success, upcoming = info,
-// ongoing = warning, closed = neutral. Badge and dot share the tone.
-const STATUS_TONE = {
-  open: 'success',
-  upcoming: 'info',
-  ongoing: 'warning',
-  closed: 'neutral',
-} as const satisfies Record<ExamStatus, string>
+// Gabar's status palette (tokens in globals.css), layered on the base Badge.
+const STATUS_CLASSES: Record<ExamStatus, string> = {
+  open: 'bg-badge-open text-badge-open-fg border-transparent',
+  upcoming: 'bg-badge-upcoming text-badge-upcoming-fg border-transparent',
+  closed: 'bg-badge-closed text-badge-closed-fg border-transparent',
+  ongoing: 'bg-badge-ongoing text-badge-ongoing-fg border-transparent',
+}
 
 interface StatusBadgeProps {
   status: ExamStatus
 }
 
 export default function StatusBadge({ status }: StatusBadgeProps) {
-  return (
-    <Badge tone={STATUS_TONE[status]}>
-      <StatusDot tone={STATUS_TONE[status]} size="sm" />
-      {STATUS_LABELS[status]}
-    </Badge>
-  )
+  return <Badge className={STATUS_CLASSES[status]}>{STATUS_LABELS[status]}</Badge>
 }
