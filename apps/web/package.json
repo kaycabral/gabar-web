@@ -20,11 +20,11 @@
     "db:seed": "pnpm --filter @gabar/db run db:seed:dev"
   },
   "dependencies": {
-    "@cbrl/br": "^0.2.0",
+    "@cbrl/br": "^0.2.1",
     "@cbrl/design": "^0.53.1",
     "@cbrl/log": "^0.1.0",
     "@cbrl/next": "^0.5.2",
-    "@cbrl/supabase": "^0.3.0",
+    "@cbrl/supabase": "^0.4.0",
     "@gabar/db": "workspace:*",
     "@gabar/shared": "workspace:*",
     "@supabase/supabase-js": "^2.119.2",
@@ -43,8 +43,8 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@cbrl/eslint-config": "^0.3.0",
-    "@cbrl/testing": "^0.4.0",
+    "@cbrl/eslint-config": "^0.4.0",
+    "@cbrl/testing": "^0.4.1",
     "@cbrl/tsconfig": "^0.1.1",
     "@playwright/test": "catalog:",
     "@tailwindcss/turbopack": "catalog:",
