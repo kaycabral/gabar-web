@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@gabar/shared": "workspace:*",
-    "@supabase/supabase-js": "^2.119.2"
+    "@supabase/supabase-js": "^2.120.0"
   },
   "devDependencies": {
     "@cbrl/env": "^0.1.1",
