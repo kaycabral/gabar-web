@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
+import { normalizeText } from '@/lib/filters'
 import { formatSalary } from '@/lib/salary'
 import { Badge, Button, Card, CardContent, Input, Pagination } from '@cbrl/design'
 import type { Exam } from '@gabar/shared'
@@ -31,7 +32,7 @@ export default function Positions({ exam }: PositionsProps) {
   if (!exam.positions || exam.positions.length === 0) return null
 
   const filtered = query.trim()
-    ? exam.positions.filter((p) => p.title.toLowerCase().includes(query.trim().toLowerCase()))
+    ? exam.positions.filter((p) => normalizeText(p.title).includes(normalizeText(query.trim())))
     : exam.positions
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE)

@@ -2,6 +2,7 @@
 // (`GabarClient`); the app owns its creation (apps/web/src/lib/db.ts).
 export { toError, type Database, type GabarClient, type WebView } from './client'
 export {
+  accentInsensitivePattern,
   findDocumentPage,
   findExamBySlug,
   listCities,

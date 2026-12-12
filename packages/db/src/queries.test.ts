@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest'
 import type { GabarClient } from './client'
 import type { Database } from './database.types'
 import {
+  accentInsensitivePattern,
   countActiveByBoard,
   countActiveByRegion,
   findDocumentPage,
@@ -132,7 +133,7 @@ describe('listPublishedExams', () => {
 
     const list = requests[0]?.url
     expect(list?.pathname).toBe('/rest/v1/exams')
-    expect(list?.searchParams.get('name')).toBe('ilike.%50\\%\\_off%')
+    expect(list?.searchParams.get('name')).toBe('imatch.50%_[oóòôõöÓÒÔÕÖ]ff')
     expect(list?.searchParams.get('state')).toBe('in.(PR,SC,RS)')
     expect(list?.searchParams.get('salary_lower_bound')).toBe('gte.1000')
     expect(list?.searchParams.get('order')).toBe('salary_lower_bound.desc.nullslast,id.asc')
@@ -288,5 +289,19 @@ describe('listPublishedExams past the last page', () => {
     })
     expect(requests[1]?.method).toBe('HEAD')
     expect(requests[1]?.url.searchParams.get('status')).toBe('eq.open')
+  })
+})
+
+describe('accentInsensitivePattern', () => {
+  it('matches accents and case on both sides', () => {
+    const re = new RegExp(accentInsensitivePattern('Analista TECNICO'), 'i')
+    expect(re.test('Analista Técnico')).toBe(true)
+    expect(new RegExp(accentInsensitivePattern('geografía'), 'i').test('GEOGRAFIA')).toBe(true)
+  })
+
+  it('treats regex metacharacters literally', () => {
+    const re = new RegExp(accentInsensitivePattern('a.b (c)'), 'i')
+    expect(re.test('a.b (c)')).toBe(true)
+    expect(re.test('axb c')).toBe(false)
   })
 })

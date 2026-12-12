@@ -28,9 +28,30 @@ export interface DocumentPage {
   extractedAt: string
 }
 
-/** `%`, `_` and `\` are literal in a search, never LIKE wildcards. */
-function escapeLike(value: string): string {
-  return value.replace(/[\\%_]/g, (c) => `\\${c}`)
+const ACCENT_CLASSES: Record<string, string> = {
+  a: '[aáàâãäåÁÀÂÃÄÅ]',
+  e: '[eéèêëÉÈÊË]',
+  i: '[iíìîïÍÌÎÏ]',
+  o: '[oóòôõöÓÒÔÕÖ]',
+  u: '[uúùûüÚÙÛÜ]',
+  c: '[cçÇ]',
+  n: '[nñÑ]',
+}
+
+/**
+ * Case- and accent-insensitive POSIX regex for a user search (`imatch`):
+ * "geografia" matches "Geografía". Regex metacharacters are literal.
+ */
+export function accentInsensitivePattern(search: string): string {
+  const base = search
+    .normalize('NFD')
+    .replace(/\p{Mn}/gu, '')
+    .toLowerCase()
+    .trim()
+  return Array.from(
+    base,
+    (c) => ACCENT_CLASSES[c] ?? c.replace(/[\\^$.|?*+()[\]{}]/g, '\\$&'),
+  ).join('')
 }
 
 /** PostgREST: the requested offset is past the last row (HTTP 416). */
@@ -45,7 +66,8 @@ export async function listPublishedExams(
 ): Promise<{ exams: Exam[]; total: number }> {
   const matching = (head: boolean) => {
     let query = db.from('exams').select(EXAM_COLUMNS, { count: 'exact', head })
-    if (filters.search) query = query.ilike('name', `%${escapeLike(filters.search)}%`)
+    if (filters.search)
+      query = query.filter('name', 'imatch', accentInsensitivePattern(filters.search))
     if (filters.status) query = query.eq('status', filters.status)
     if (filters.examiningBoard) query = query.eq('examining_board', filters.examiningBoard)
     if (filters.state) {
