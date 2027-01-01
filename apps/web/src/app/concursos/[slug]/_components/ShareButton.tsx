@@ -48,34 +48,44 @@ function LinkedInIcon({ className }: { className?: string }) {
   )
 }
 
+/** The page's link, tagged with where it is being shared (read by `@cbrl/next/attribution`). */
+function taggedUrl(url: string, source: string): string {
+  if (!URL.canParse(url)) return url
+  const tagged = new URL(url)
+  tagged.searchParams.delete('utm_campaign')
+  tagged.searchParams.set('utm_source', source)
+  tagged.searchParams.set('utm_medium', 'share')
+  return tagged.href
+}
+
 function buildSocialLinks(url: string, text: string) {
-  const encodedUrl = encodeURIComponent(url)
+  const encodedUrl = (source: string) => encodeURIComponent(taggedUrl(url, source))
   const encodedText = encodeURIComponent(text)
   return [
     {
       name: 'WhatsApp',
       icon: WhatsappIcon,
-      href: whatsappShareUrl(`${text}\n\n${url}`),
+      href: whatsappShareUrl(`${text}\n\n${taggedUrl(url, 'whatsapp')}`),
     },
     {
       name: 'Telegram',
       icon: TelegramIcon,
-      href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
+      href: `https://t.me/share/url?url=${encodedUrl('telegram')}&text=${encodedText}`,
     },
     {
       name: 'X',
       icon: XIcon,
-      href: `https://x.com/intent/tweet?text=${encodeURIComponent(`${text}\n\n${url}`)}`,
+      href: `https://x.com/intent/tweet?text=${encodeURIComponent(`${text}\n\n${taggedUrl(url, 'x')}`)}`,
     },
     {
       name: 'Facebook',
       icon: FacebookIcon,
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl('facebook')}`,
     },
     {
       name: 'LinkedIn',
       icon: LinkedInIcon,
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl('linkedin')}`,
     },
   ]
 }
@@ -87,6 +97,7 @@ interface ShareButtonProps {
 export default function ShareButton({ examName }: ShareButtonProps) {
   const [copied, setCopied] = useState(false)
   const [url, setUrl] = useState('')
+  const copyUrl = taggedUrl(url, 'copied-link')
 
   function handleOpenChange(open: boolean) {
     if (open) {
@@ -98,7 +109,7 @@ export default function ShareButton({ examName }: ShareButtonProps) {
 
   async function handleCopyLink() {
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(copyUrl)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -141,7 +152,7 @@ export default function ShareButton({ examName }: ShareButtonProps) {
           ))}
         </div>
         <div className="flex min-w-0 items-center gap-2 overflow-hidden rounded-lg border py-2 pr-2 pl-3">
-          <span className="text-muted-foreground min-w-0 flex-1 truncate text-sm">{url}</span>
+          <span className="text-muted-foreground min-w-0 flex-1 truncate text-sm">{copyUrl}</span>
           <Button
             variant="outline"
             size="icon"
