@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: 'Política de privacidade do Gabar.',
 }
 
-const LAST_UPDATED = '2026-12-01'
+const LAST_UPDATED = '2027-01-01'
 const CONTACT_EMAIL = 'privacidade@cbrl.dev'
 
 export default function PrivacidadePage() {
@@ -74,8 +74,9 @@ export default function PrivacidadePage() {
 
         <h2>Cookies e tecnologias similares</h2>
         <p>
-          O Gabar não usa cookies de rastreamento. A medição de audiência é anônima e não usa
-          cookies. Se isso mudar, você verá um aviso de consentimento na primeira visita e esta
+          O Gabar não usa cookies de rastreamento. A medição de audiência é anônima, não usa cookies
+          e conta também de onde veio a visita (uma busca, uma rede social, um assistente de IA ou
+          outro site). Se isso mudar, você verá um aviso de consentimento na primeira visita e esta
           política será atualizada.
         </p>
 
@@ -91,8 +92,11 @@ export default function PrivacidadePage() {
         <h2>Histórico de versões</h2>
         <ul>
           <li>
-            <strong>{LAST_UPDATED}</strong>: fim da lista de espera e eliminação dos e-mails; o
-            Gabar não pede nem armazena dados pessoais.
+            <strong>{LAST_UPDATED}</strong>: a medição anônima passa a contar de onde veio a visita.
+          </li>
+          <li>
+            <strong>2026-12-01</strong>: fim da lista de espera e eliminação dos e-mails; o Gabar
+            não pede nem armazena dados pessoais.
           </li>
           <li>
             <strong>2026-11-23</strong>: medição anônima de audiência, sem cookies.

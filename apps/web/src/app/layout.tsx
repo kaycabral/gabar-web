@@ -1,6 +1,6 @@
 import { ThemeProvider, themeInitScript } from '@/components/ThemeProvider'
-import { WebAnalytics } from '@/components/WebAnalytics'
 import { cn } from '@/lib/utils'
+import { WebAnalytics } from '@cbrl/next/analytics'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
 import Script from 'next/script'
